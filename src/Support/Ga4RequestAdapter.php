@@ -9,11 +9,12 @@ final class Ga4RequestAdapter
         return [
             'connector' => 'ga4',
             'label' => 'Google Analytics 4',
-            'mode' => 'read-only planned',
+            'mode' => 'read-only request blueprint',
             'enabled' => !empty($settings['enabled']),
             'property_id' => (string) ($settings['property_id'] ?? ''),
             'measurement_id' => (string) ($settings['measurement_id'] ?? ''),
             'live_calls_enabled' => false,
+            'live_adapter' => 'manual refresh uses Ga4ReadOnlyAdapter',
             'request_shapes' => $this->request_shapes(),
             'fields' => $this->fields(),
             'guardrails' => $this->guardrails(),
@@ -78,8 +79,8 @@ final class Ga4RequestAdapter
     private function guardrails(): array
     {
         return [
-            'do not call GA4 APIs yet',
-            'do not exchange OAuth tokens yet',
+            'live calls are isolated in Ga4ReadOnlyAdapter',
+            'exchange OAuth tokens only on explicit administrator refresh',
             'keep request shapes local and inspectable',
             'treat all data as planned until live integration is approved',
         ];

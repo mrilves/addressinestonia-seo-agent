@@ -36,6 +36,7 @@ final class ConnectorSnapshotRepository
         $snapshots[$key] = array_slice($snapshots[$key], -self::MAX_SNAPSHOTS);
 
         Options::update_option(self::OPTION_KEY, $snapshots, false);
+        (new EvidenceSummaryRepository())->record($key, $snapshot);
 
         return $snapshot;
     }

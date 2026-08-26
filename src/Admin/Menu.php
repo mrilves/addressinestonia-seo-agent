@@ -28,86 +28,22 @@ final class Menu
             58
         );
 
-        add_submenu_page(
-            'aisea-dashboard',
-            'Status',
-            'Status',
-            'manage_options',
-            'aisea-dashboard',
-            [$this, 'render_dashboard']
-        );
+        $this->submenu('Growth overview', 'Overview', 'aisea-dashboard', [$this, 'render_dashboard']);
+        $this->submenu('Top 3 Revenue Growth Report', 'Growth Actions', 'aisea-top-3-report', [new TopThreeReportPage($this->logger), 'render']);
+        $this->submenu('Analytics Report', 'Analytics', 'aisea-analytics-report', [new AnalyticsReportPage($this->logger), 'render']);
+        $this->submenu('Tracking and Revenue', 'Tracking & Revenue', 'aisea-reconciliation-summary', [new ReconciliationSummaryPage($this->logger), 'render']);
+        $this->submenu('CrawlSEO Lite Audit', 'SEO Audit', 'aisea-crawl-audit', [new CrawlLitePage($this->logger), 'render']);
+        $this->submenu('Draft-only Content Suggestions', 'Drafts', 'aisea-content-drafts', [new DraftContentSuggestionsPage($this->logger), 'render']);
+        $this->submenu('Connections and Settings', 'Connections', 'aisea-settings', [new SettingsPage($this->logger, $this->health), 'render']);
+        $this->submenu('System Health and Phase Gates', 'System Health', 'aisea-tracking-health', [new PhaseZeroReportPage($this->logger, $this->health), 'render']);
 
-        add_submenu_page(
-            'aisea-dashboard',
-            'Settings',
-            'Settings',
-            'manage_options',
-            'aisea-settings',
-            [new SettingsPage($this->logger, $this->health), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'Analytics Blueprint',
-            'Analytics Blueprint',
-            'manage_options',
-            'aisea-analytics-blueprint',
-            [new AnalyticsBlueprintPage($this->logger, $this->health), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'OpenGSC Blueprint',
-            'OpenGSC Blueprint',
-            'manage_options',
-            'aisea-opengsc-blueprint',
-            [new OpenGscBlueprintPage($this->logger), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'OpenGSC Connector Shell',
-            'OpenGSC Connector',
-            'manage_options',
-            'aisea-opengsc-connector',
-            [new OpenGscConnectorPage($this->logger), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'Reconciliation Summary',
-            'Reconciliation Summary',
-            'manage_options',
-            'aisea-reconciliation-summary',
-            [new ReconciliationSummaryPage($this->logger), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'Scheduled Local Report',
-            'Scheduled Report',
-            'manage_options',
-            'aisea-scheduled-report',
-            [new ScheduledReportPage($this->logger, $this->health), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'Task -1 Tracking Proof',
-            'Tracking Proof',
-            'manage_options',
-            'aisea-tracking-proof',
-            [new TrackingProofPage($this->logger), 'render']
-        );
-
-        add_submenu_page(
-            'aisea-dashboard',
-            'Phase 0 Tracking Health',
-            'Tracking Health',
-            'manage_options',
-            'aisea-tracking-health',
-            [new PhaseZeroReportPage($this->logger, $this->health), 'render']
-        );
+        // Preserve established URLs for audit history and technical detail
+        // without forcing the owner to navigate twelve equally weighted tabs.
+        $this->hidden('Analytics Blueprint', 'aisea-analytics-blueprint', [new AnalyticsBlueprintPage($this->logger, $this->health), 'render']);
+        $this->hidden('OpenGSC Blueprint', 'aisea-opengsc-blueprint', [new OpenGscBlueprintPage($this->logger), 'render']);
+        $this->hidden('OpenGSC Connector', 'aisea-opengsc-connector', [new OpenGscConnectorPage($this->logger), 'render']);
+        $this->hidden('Scheduled Local Report', 'aisea-scheduled-report', [new ScheduledReportPage($this->logger, $this->health), 'render']);
+        $this->hidden('Task -1 Tracking Proof', 'aisea-tracking-proof', [new TrackingProofPage($this->logger), 'render']);
     }
 
     public function enqueue_assets(string $hook_suffix): void
@@ -123,5 +59,15 @@ final class Menu
     public function render_dashboard(): void
     {
         (new StatusPage($this->logger, $this->health))->render();
+    }
+
+    private function submenu(string $page_title, string $menu_title, string $slug, callable $callback): void
+    {
+        add_submenu_page('aisea-dashboard', $page_title, $menu_title, 'manage_options', $slug, $callback);
+    }
+
+    private function hidden(string $page_title, string $slug, callable $callback): void
+    {
+        add_submenu_page(null, $page_title, $page_title, 'manage_options', $slug, $callback);
     }
 }

@@ -5,6 +5,7 @@ namespace AddressInEstoniaSEOAgent\Admin;
 use AddressInEstoniaSEOAgent\Core\Logger;
 use AddressInEstoniaSEOAgent\Support\ConnectorSettingsRepository;
 use AddressInEstoniaSEOAgent\Support\ConnectorSnapshotRepository;
+use AddressInEstoniaSEOAgent\Support\ConnectorConfigurationSummary;
 use AddressInEstoniaSEOAgent\Support\ContentInventory;
 use AddressInEstoniaSEOAgent\Support\CrawlAudit;
 use AddressInEstoniaSEOAgent\Support\Ga4RequestAdapter;
@@ -48,6 +49,7 @@ final class OpenGscConnectorPage
 
         $summary = $this->connector->summary();
         $latest = $summary['latest'] ?? [];
+        $configuration = (new ConnectorConfigurationSummary())->build();
         ?>
         <div class="wrap aisea-wrap">
             <h1>OpenGSC Connector Shell</h1>
@@ -59,6 +61,81 @@ final class OpenGscConnectorPage
                     <?php wp_nonce_field('aisea_refresh_opengsc_snapshot'); ?>
                     <button type="submit" class="button button-primary" name="aisea_refresh_opengsc_snapshot" value="1">Refresh local snapshot</button>
                 </form>
+            </div>
+
+            <div class="aisea-card">
+                <h2>Connector configuration summary</h2>
+                <p><strong>Status:</strong> <?php echo esc_html($configuration['status'] ?? ''); ?></p>
+                <p class="aisea-muted"><?php echo esc_html($configuration['summary'] ?? ''); ?></p>
+
+                <div class="aisea-card">
+                    <h3>Current-phase triage</h3>
+                    <p><strong>Critical:</strong> <?php echo esc_html((string) ($configuration['triage']['critical'] ?? 0)); ?> &nbsp; <strong>Review:</strong> <?php echo esc_html((string) ($configuration['triage']['review'] ?? 0)); ?> &nbsp; <strong>Parked:</strong> <?php echo esc_html((string) ($configuration['triage']['parked'] ?? 0)); ?></p>
+                    <p class="aisea-muted"><strong>Next step:</strong> <?php echo esc_html($configuration['triage']['next_step'] ?? ''); ?></p>
+                    <p class="aisea-muted">This is a local prioritisation aid. It does not enable connectors, change settings, or call external services.</p>
+                </div>
+
+                <div class="aisea-card">
+                    <h3>GA4 setup checklist</h3>
+                    <ul>
+                        <?php foreach (($configuration['ga4_setup_checklist'] ?? []) as $item): ?>
+                            <li><?php echo esc_html($item); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+
+                <div class="aisea-grid">
+                    <?php foreach (($configuration['counts'] ?? []) as $label => $count): ?>
+                        <div class="aisea-card">
+                            <h3><?php echo esc_html(ucwords(str_replace('_', ' ', (string) $label))); ?></h3>
+                            <p><strong><?php echo esc_html((string) $count); ?></strong></p>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="aisea-card">
+                    <h3>GA4 preflight</h3>
+                    <p><strong>Status:</strong> <?php echo esc_html($configuration['ga4_preflight']['status'] ?? 'incomplete'); ?></p>
+                    <p><strong>Enabled:</strong> <?php echo !empty($configuration['ga4_preflight']['enabled']) ? 'Yes' : 'No'; ?></p>
+                    <p><strong>Configuration:</strong> <?php echo !empty($configuration['ga4_preflight']['configuration_complete']) ? 'Complete' : 'Incomplete'; ?></p>
+                    <p><strong>Last test:</strong> <?php echo esc_html($configuration['ga4_preflight']['last_test_status'] ?? 'not-tested'); ?></p>
+                    <?php if (!empty($configuration['ga4_preflight']['missing_fields'])): ?>
+                        <p class="aisea-muted"><strong>Missing field names:</strong> <?php echo esc_html(implode(', ', $configuration['ga4_preflight']['missing_fields'])); ?></p>
+                    <?php endif; ?>
+                    <p class="aisea-muted"><strong>Next action:</strong> <?php echo esc_html($configuration['ga4_preflight']['next_action'] ?? ''); ?></p>
+                </div>
+
+                <table class="aisea-table">
+                    <thead>
+                    <tr>
+                        <th>Connector</th>
+                        <th>Phase</th>
+                        <th>Mode</th>
+                        <th>State</th>
+                        <th>Last test</th>
+                        <th>Priority</th>
+                        <th>Next action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach (($configuration['connectors'] ?? []) as $connector): ?>
+                        <tr>
+                            <td><?php echo esc_html($connector['label'] ?? ''); ?></td>
+                            <td><?php echo esc_html($connector['phase'] ?? ''); ?></td>
+                            <td><?php echo esc_html($connector['mode'] ?? ''); ?></td>
+                            <td><?php echo esc_html($connector['state'] ?? ''); ?></td>
+                            <td>
+                                <?php echo esc_html($connector['test_status'] ?? 'not-tested'); ?>
+                                <?php if (!empty($connector['last_test_at'])): ?>
+                                    <span class="aisea-muted"><?php echo esc_html($connector['last_test_at']); ?></span>
+                                <?php endif; ?>
+                            </td>
+                            <td><?php echo esc_html($connector['priority'] ?? 'parked'); ?></td>
+                            <td><?php echo esc_html($connector['next_action'] ?? ''); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
             </div>
 
             <div class="aisea-grid">

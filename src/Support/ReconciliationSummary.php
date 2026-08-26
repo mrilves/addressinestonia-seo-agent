@@ -8,17 +8,32 @@ final class ReconciliationSummary
     private ConnectorSnapshotRepository $snapshots;
     private ContentInventory $inventory;
     private CrawlAudit $crawl_audit;
+    private WooCommerceOrderAdapter $woocommerce_orders;
+    private Ga4ReadOnlyAdapter $ga4;
+    private Ga4EvidenceQuality $ga4_quality;
+    private SearchConsoleReadOnlyAdapter $search_console;
+    private TaskMinusOneReconciliation $task_minus_one;
+    private TaskMinusOneDecisionRepository $decisions;
 
     public function __construct(
         ConnectorSettingsRepository $settings,
         ConnectorSnapshotRepository $snapshots,
         ContentInventory $inventory,
-        CrawlAudit $crawl_audit
+        CrawlAudit $crawl_audit,
+        ?WooCommerceOrderAdapter $woocommerce_orders = null,
+        ?Ga4ReadOnlyAdapter $ga4 = null,
+        ?SearchConsoleReadOnlyAdapter $search_console = null
     ) {
         $this->settings = $settings;
         $this->snapshots = $snapshots;
         $this->inventory = $inventory;
         $this->crawl_audit = $crawl_audit;
+        $this->woocommerce_orders = $woocommerce_orders ?: new WooCommerceOrderAdapter($settings, $snapshots);
+        $this->ga4 = $ga4 ?: new Ga4ReadOnlyAdapter($settings, $snapshots);
+        $this->ga4_quality = new Ga4EvidenceQuality($snapshots);
+        $this->search_console = $search_console ?: new SearchConsoleReadOnlyAdapter($settings, $snapshots);
+        $this->task_minus_one = new TaskMinusOneReconciliation($snapshots, $settings);
+        $this->decisions = new TaskMinusOneDecisionRepository();
     }
 
     public function build(): array
@@ -27,20 +42,32 @@ final class ReconciliationSummary
         $inventory = $this->inventory->build();
         $crawl = $this->crawl_audit->build();
         $opengsc = $this->snapshots->latest('opengsc');
+        $woocommerce = $this->woocommerce_orders->summary();
+        $ga4 = $this->ga4->summary();
+        $ga4_quality = $this->ga4_quality->build();
+        $search_console = $this->search_console->summary();
+        $task_minus_one = $this->task_minus_one->build();
+        $window_rule = ReportingWindow::label();
 
         return [
             'title' => 'Local Reconciliation Summary',
             'status' => $this->status($connectors, $opengsc),
-            'summary' => 'This is a local reconciliation scaffold for GA4, Search Console, WooCommerce, and PayPal. It does not query live services.',
-            'gate' => 'The summary is for readiness and rule definition only until live validation is explicitly approved.',
-            'window_rule' => 'rolling 7-day order reconciliation',
+            'summary' => 'This report combines local rule definitions with the latest optional WooCommerce and GA4 read-only snapshots. It does not write to external analytics or payment services.',
+            'gate' => 'The summary is not a Task -1 decision until live evidence is collected and reviewed against the acceptance thresholds.',
+            'window_rule' => $window_rule,
             'freshness_rule' => 'never compare partial-day data to full-day data without labeling the window',
             'source_pairs' => $this->source_pairs($connectors, $inventory, $crawl, $opengsc),
+            'woocommerce' => $woocommerce,
+            'ga4' => $ga4,
+            'ga4_evidence_quality' => $ga4_quality,
+            'search_console' => $search_console,
+            'task_minus_one' => $task_minus_one,
+            'recorded_task_minus_one_decision' => $this->decisions->latest(),
             'thresholds' => $this->thresholds(),
             'fallback_metrics' => $this->fallback_metrics(),
             'evidence_fields' => $this->evidence_fields(),
             'known_risks' => $this->known_risks(),
-            'next_step' => 'Use this summary as the local rule set before any live validation or dashboard work begins.',
+            'next_step' => 'Refresh the WooCommerce and GA4 read-only snapshots, confirm GA4 property currency, then make the Task -1 decision.',
         ];
     }
 
@@ -75,7 +102,6 @@ final class ReconciliationSummary
         $has_ga4 = !empty($connectors['ga4']['enabled']);
         $has_search_console = !empty($connectors['search-console']['enabled']);
         $has_woocommerce = !empty($connectors['woocommerce']['enabled']);
-        $has_paypal = !empty($connectors['woocommerce_paypal_payments']['enabled']);
         $revenue_pages = $inventory['revenue_pages'] ?? [];
         $crawl_issues = $crawl['issues'] ?? [];
 
@@ -95,26 +121,9 @@ final class ReconciliationSummary
                 'signals' => [
                     'ga4_enabled' => $has_ga4,
                     'woocommerce_enabled' => $has_woocommerce,
-                    'rolling_window_days' => 7,
+                    'rolling_window_days' => ReportingWindow::current()['days'],
+                    'reporting_start_date' => ReportingWindow::current()['start_date'],
                     'opengsc_snapshots' => count($this->snapshots->get('opengsc')),
-                ],
-            ],
-            [
-                'key' => 'ga4_vs_paypal',
-                'label' => 'GA4 vs PayPal',
-                'purpose' => 'Cross-check payment completion against GA4 purchases where PayPal is the payment signal.',
-                'status' => $this->lane_status($has_ga4, $has_paypal),
-                'readiness' => $this->readiness_note($has_ga4, $has_paypal),
-                'evidence_needed' => [
-                    'GA4 purchase events',
-                    'PayPal completed payments',
-                    'payment status',
-                    'currency alignment',
-                ],
-                'signals' => [
-                    'ga4_enabled' => $has_ga4,
-                    'paypal_gateway_enabled' => $has_paypal,
-                    'rolling_window_days' => 7,
                 ],
             ],
             [
@@ -187,9 +196,10 @@ final class ReconciliationSummary
     private function thresholds(): array
     {
         return [
-            'ga4_purchase_match_pass' => '95-100% GA4 purchase match against WooCommerce / PayPal paid orders',
-            'ga4_purchase_match_warn' => '90-95% GA4 purchase match against WooCommerce / PayPal paid orders',
-            'ga4_purchase_match_fail' => 'below 90% GA4 purchase match against WooCommerce / PayPal paid orders',
+            'ga4_purchase_match_pass' => '60-100% GA4 purchase coverage against WooCommerce paid orders',
+            'ga4_purchase_match_warn' => '50-<60% GA4 purchase coverage against WooCommerce paid orders',
+            'ga4_purchase_match_fail' => 'below 50% GA4 purchase coverage against WooCommerce paid orders',
+            'woocommerce_revenue_truth' => 'WooCommerce paid orders and revenue are the commerce source of truth.',
             'fallback_condition' => 'Only use fallback metrics if pricing_page_view, package_select_click, checkout_started, and contact actions are reliable.',
         ];
     }
@@ -224,7 +234,7 @@ final class ReconciliationSummary
         return [
             'partial-day comparisons can distort reconciliation results',
             'GA4 purchases may not match WooCommerce orders 1:1 if tracking is incomplete',
-            'PayPal may be a supporting signal rather than the source of truth',
+            'payment-method metadata is read from WooCommerce and is not a second source of truth',
             'Search Console does not provide conversion data, only discovery context',
             'local inventory is a planning proxy, not a live traffic source',
         ];

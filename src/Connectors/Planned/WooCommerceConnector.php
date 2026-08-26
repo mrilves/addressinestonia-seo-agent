@@ -21,6 +21,11 @@ final class WooCommerceConnector extends AbstractPlannedConnector implements Com
         return 'commerce';
     }
 
+    public function status(): string
+    {
+        return 'implemented-read-only';
+    }
+
     public function supportsOrderReconciliation(): bool
     {
         return true;

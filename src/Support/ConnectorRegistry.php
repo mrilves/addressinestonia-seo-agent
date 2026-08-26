@@ -4,9 +4,9 @@ namespace AddressInEstoniaSEOAgent\Support;
 
 use AddressInEstoniaSEOAgent\Connectors\Planned\DataverseConnector;
 use AddressInEstoniaSEOAgent\Connectors\Planned\GoogleAnalytics4Connector;
-use AddressInEstoniaSEOAgent\Connectors\Planned\PayPalConnector;
 use AddressInEstoniaSEOAgent\Connectors\Planned\SearchConsoleConnector;
 use AddressInEstoniaSEOAgent\Connectors\Planned\WooCommerceConnector;
+use AddressInEstoniaSEOAgent\Connectors\Planned\ClarityConnector;
 
 final class ConnectorRegistry
 {
@@ -16,7 +16,7 @@ final class ConnectorRegistry
             new GoogleAnalytics4Connector(),
             new SearchConsoleConnector(),
             new WooCommerceConnector(),
-            new PayPalConnector(),
+            new ClarityConnector(),
             new DataverseConnector(),
         ];
     }

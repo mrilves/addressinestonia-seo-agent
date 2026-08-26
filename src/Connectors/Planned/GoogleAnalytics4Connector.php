@@ -21,6 +21,11 @@ final class GoogleAnalytics4Connector extends AbstractPlannedConnector implement
         return 'analytics';
     }
 
+    public function status(): string
+    {
+        return 'implemented-read-only';
+    }
+
     public function supportsEventTracking(): bool
     {
         return true;

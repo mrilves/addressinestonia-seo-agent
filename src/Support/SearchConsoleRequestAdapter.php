@@ -9,10 +9,11 @@ final class SearchConsoleRequestAdapter
         return [
             'connector' => 'search-console',
             'label' => 'Google Search Console',
-            'mode' => 'read-only planned',
+            'mode' => 'read-only blueprint',
             'enabled' => !empty($settings['enabled']),
             'property_url' => (string) ($settings['property_url'] ?? ''),
             'live_calls_enabled' => false,
+            'live_adapter' => 'SearchConsoleReadOnlyAdapter; explicit admin refresh only',
             'request_shapes' => $this->request_shapes(),
             'fields' => $this->fields(),
             'guardrails' => $this->guardrails(),
@@ -76,10 +77,10 @@ final class SearchConsoleRequestAdapter
     private function guardrails(): array
     {
         return [
-            'do not call Search Console APIs yet',
-            'do not exchange OAuth tokens yet',
+            'the request adapter itself never calls Search Console',
+            'the read-only adapter exchanges OAuth only on an explicit admin refresh',
             'keep request shapes local and inspectable',
-            'treat all data as planned until live integration is approved',
+            'do not enable or refresh the connector without owner approval and configured settings',
         ];
     }
 }

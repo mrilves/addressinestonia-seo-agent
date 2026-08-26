@@ -91,18 +91,6 @@ final class OpenGscBlueprint
                 ],
                 'priority' => 'supporting',
             ],
-            [
-                'key' => 'paypal',
-                'label' => 'PayPal-backed WooCommerce payments',
-                'role' => 'supporting payment source',
-                'signals' => [
-                    'captured payment',
-                    'completed payment',
-                    'currency',
-                    'payment status',
-                ],
-                'priority' => 'supporting',
-            ],
         ];
     }
 
@@ -185,7 +173,6 @@ final class OpenGscBlueprint
             'reconciliation_window' => 'rolling 7-day order reconciliation',
             'priority_order' => [
                 'WooCommerce paid orders',
-                'PayPal completed payments',
                 'GA4 purchase events',
                 'GA4 revenue-adjacent funnel events',
             ],

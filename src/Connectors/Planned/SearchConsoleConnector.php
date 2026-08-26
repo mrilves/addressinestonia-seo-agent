@@ -21,6 +21,11 @@ final class SearchConsoleConnector extends AbstractPlannedConnector implements A
         return 'attribution';
     }
 
+    public function status(): string
+    {
+        return 'implemented-read-only';
+    }
+
     public function supportsSourceMedium(): bool
     {
         return true;

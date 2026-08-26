@@ -6,3 +6,7 @@
 /tmp
 /coverage
 *.log
+*.zip
+.DS_Store
+/addressinestonia-seo-agent/
+/outputs/

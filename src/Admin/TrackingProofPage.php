@@ -68,9 +68,9 @@ final class TrackingProofPage
                 <ul>
                     <li>decision date</li>
                     <li>reviewed window</li>
-                    <li>GA4 purchase match percentage</li>
+                    <li>GA4 purchase coverage percentage</li>
                     <li>WooCommerce paid order count</li>
-                    <li>PayPal paid payment count</li>
+                    <li>WooCommerce payment-method breakdown, when relevant</li>
                     <li>fallback metric status, if used</li>
                     <li>key risks</li>
                     <li>next action</li>

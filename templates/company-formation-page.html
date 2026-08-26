@@ -1,0 +1,1217 @@
+<!--
+Full Elementor Free HTML page
+Target URL: https://addressinestonia.com/estonia-company-formation/
+Page: Estonia Company Formation
+Brand rule: public-facing brand = Address in Estonia by Dalanta. Legal/provider references = Dalanta OÜ.
+Implementation: paste into an Elementor HTML block.
+-->
+
+<div id="dalanta-company-formation-page" role="region" aria-label="Estonia company formation guide">
+  <style>
+    #dalanta-company-formation-page,
+    #dalanta-company-formation-page * {
+      box-sizing: border-box !important;
+    }
+
+    #dalanta-company-formation-page {
+      --dalanta-black: #000000;
+      --dalanta-charcoal: #232323;
+      --dalanta-light: #f6f6f6;
+      --dalanta-white: #ffffff;
+      --dalanta-green: #30e87a;
+      --dalanta-purple: #8080ff;
+      --dalanta-blue: #4dc9ff;
+      --dalanta-border: rgba(35, 35, 35, 0.14);
+      --dalanta-muted: rgba(35, 35, 35, 0.72);
+      --dalanta-soft: rgba(48, 232, 122, 0.1);
+      --dalanta-shadow: 0 16px 38px rgba(0, 0, 0, 0.06);
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background: var(--dalanta-white) !important;
+      color: var(--dalanta-charcoal) !important;
+      font-family: inherit !important;
+    }
+
+    #dalanta-company-formation-page h1,
+    #dalanta-company-formation-page h2,
+    #dalanta-company-formation-page h3,
+    #dalanta-company-formation-page p,
+    #dalanta-company-formation-page ul,
+    #dalanta-company-formation-page ol,
+    #dalanta-company-formation-page li,
+    #dalanta-company-formation-page a,
+    #dalanta-company-formation-page table,
+    #dalanta-company-formation-page th,
+    #dalanta-company-formation-page td {
+      font-family: inherit !important;
+      letter-spacing: 0 !important;
+    }
+
+    #dalanta-company-formation-page h1,
+    #dalanta-company-formation-page h2,
+    #dalanta-company-formation-page h3,
+    #dalanta-company-formation-page p,
+    #dalanta-company-formation-page ul,
+    #dalanta-company-formation-page ol {
+      margin-top: 0 !important;
+    }
+
+    #dalanta-company-formation-page a {
+      color: inherit !important;
+    }
+
+    #dalanta-company-formation-page img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-section {
+      width: 100% !important;
+      padding: 72px 20px !important;
+      margin: 0 !important;
+      scroll-margin-top: 96px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-section-light {
+      background: var(--dalanta-light) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-inner {
+      width: 100% !important;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-narrow {
+      max-width: 900px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-eyebrow,
+    #dalanta-company-formation-page .dalanta-card-label {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin: 0 0 14px !important;
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+      font-weight: 800 !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-eyebrow::before,
+    #dalanta-company-formation-page .dalanta-card-label::before {
+      content: "" !important;
+      width: 10px !important;
+      height: 10px !important;
+      border-radius: 999px !important;
+      background: var(--dalanta-green) !important;
+      flex: 0 0 10px !important;
+    }
+
+    #dalanta-company-formation-page h1 {
+      max-width: 980px !important;
+      margin: 0 0 18px !important;
+      font-size: clamp(36px, 5vw, 64px) !important;
+      line-height: 1.02 !important;
+      font-weight: 900 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page h2 {
+      margin: 0 0 18px !important;
+      font-size: clamp(28px, 4vw, 42px) !important;
+      line-height: 1.1 !important;
+      font-weight: 880 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page h3 {
+      margin: 0 0 12px !important;
+      font-size: 20px !important;
+      line-height: 1.25 !important;
+      font-weight: 850 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page p {
+      margin: 0 0 16px !important;
+      font-size: 17px !important;
+      line-height: 1.65 !important;
+      color: var(--dalanta-muted) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-lead {
+      max-width: 920px !important;
+      font-size: 19px !important;
+      line-height: 1.6 !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-route-helper {
+      max-width: 920px !important;
+      margin: 20px 0 0 !important;
+      padding: 16px 18px !important;
+      border-left: 4px solid var(--dalanta-green) !important;
+      border-radius: 0 14px 14px 0 !important;
+      background: var(--dalanta-white) !important;
+      color: var(--dalanta-charcoal) !important;
+      font-size: 16px !important;
+      line-height: 1.55 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-hero {
+      padding: 86px 20px 48px !important;
+      background: var(--dalanta-light) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-hero-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr) !important;
+      gap: 28px !important;
+      align-items: stretch !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-hero-actions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+      margin: 28px 0 0 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-button,
+    #dalanta-company-formation-page .dalanta-button-secondary {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-height: 50px !important;
+      padding: 13px 18px !important;
+      border-radius: 14px !important;
+      text-decoration: none !important;
+      font-size: 15px !important;
+      line-height: 1.25 !important;
+      font-weight: 850 !important;
+      text-align: center !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-button {
+      background: var(--dalanta-black) !important;
+      color: var(--dalanta-white) !important;
+      border: 1px solid var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-button:hover {
+      background: var(--dalanta-green) !important;
+      color: var(--dalanta-black) !important;
+      border-color: var(--dalanta-green) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-button-secondary {
+      background: var(--dalanta-white) !important;
+      color: var(--dalanta-black) !important;
+      border: 1px solid var(--dalanta-border) !important;
+    }
+
+    #dalanta-company-formation-page a:focus-visible {
+      outline: 3px solid rgba(77, 201, 255, 0.5) !important;
+      outline-offset: 3px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-info-card,
+    #dalanta-company-formation-page .dalanta-card,
+    #dalanta-company-formation-page .dalanta-step,
+    #dalanta-company-formation-page .dalanta-route-card,
+    #dalanta-company-formation-page .dalanta-faq-item {
+      background: var(--dalanta-white) !important;
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 20px !important;
+      box-shadow: var(--dalanta-shadow) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-info-card {
+      padding: 24px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-info-card p {
+      font-size: 15.5px !important;
+      line-height: 1.55 !important;
+      margin-bottom: 12px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-info-card strong {
+      color: var(--dalanta-black) !important;
+      font-weight: 850 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-trust-strip {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      margin: 32px 0 0 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-trust-item {
+      padding: 18px !important;
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 18px !important;
+      background: var(--dalanta-white) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-trust-item span {
+      display: block !important;
+      margin: 0 0 5px !important;
+      font-size: 13px !important;
+      line-height: 1.35 !important;
+      font-weight: 800 !important;
+      color: var(--dalanta-muted) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-trust-item strong {
+      display: block !important;
+      font-size: 15.5px !important;
+      line-height: 1.35 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-grid-2,
+    #dalanta-company-formation-page .dalanta-grid-3,
+    #dalanta-company-formation-page .dalanta-grid-4 {
+      display: grid !important;
+      gap: 18px !important;
+      width: 100% !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-card,
+    #dalanta-company-formation-page .dalanta-route-card {
+      padding: 24px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-card p,
+    #dalanta-company-formation-page .dalanta-route-card p {
+      font-size: 15.5px !important;
+      line-height: 1.58 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-route-card {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-route-card a {
+      margin-top: auto !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-related-links {
+      margin: 22px 0 0 !important;
+      padding: 14px 16px !important;
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 14px !important;
+      background: var(--dalanta-light) !important;
+      font-size: 15.5px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-related-links a {
+      font-weight: 800 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 3px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-quick-answer {
+      padding: 24px !important;
+      border-radius: 20px !important;
+      border: 1px solid rgba(48, 232, 122, 0.45) !important;
+      background: var(--dalanta-soft) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-toc {
+      padding: 24px !important;
+      border-radius: 20px !important;
+      border: 1px solid var(--dalanta-border) !important;
+      background: var(--dalanta-white) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-toc ol,
+    #dalanta-company-formation-page .dalanta-check-list {
+      margin: 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-toc li {
+      margin: 0 !important;
+      padding: 8px 0 !important;
+      border-bottom: 1px solid rgba(35, 35, 35, 0.08) !important;
+      font-size: 16px !important;
+      line-height: 1.45 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-toc li:last-child {
+      border-bottom: 0 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-toc a {
+      text-decoration: none !important;
+      font-weight: 750 !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-check-list li {
+      position: relative !important;
+      margin: 0 0 10px !important;
+      padding: 0 0 0 28px !important;
+      font-size: 15.5px !important;
+      line-height: 1.55 !important;
+      color: var(--dalanta-muted) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-step-list {
+      display: grid !important;
+      gap: 14px !important;
+      counter-reset: dalanta-step !important;
+      margin: 28px 0 0 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-step {
+      position: relative !important;
+      padding: 22px 22px 22px 76px !important;
+      counter-increment: dalanta-step !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-step::before {
+      content: counter(dalanta-step) !important;
+      position: absolute !important;
+      left: 22px !important;
+      top: 22px !important;
+      width: 36px !important;
+      height: 36px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 999px !important;
+      background: var(--dalanta-green) !important;
+      color: var(--dalanta-black) !important;
+      font-weight: 900 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-step h3 {
+      font-size: 18px !important;
+      margin-bottom: 6px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-step p {
+      margin: 0 !important;
+      font-size: 15.5px !important;
+      line-height: 1.55 !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-table-wrap {
+      width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 18px !important;
+      background: var(--dalanta-white) !important;
+    }
+
+    #dalanta-company-formation-page table caption {
+      padding: 0 0 12px !important;
+      text-align: left !important;
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+      font-weight: 800 !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-company-formation-page table {
+      width: 100% !important;
+      min-width: 720px !important;
+      border-collapse: collapse !important;
+      margin: 0 !important;
+    }
+
+    #dalanta-company-formation-page th,
+    #dalanta-company-formation-page td {
+      padding: 14px 16px !important;
+      border-bottom: 1px solid rgba(35, 35, 35, 0.1) !important;
+      text-align: left !important;
+      vertical-align: top !important;
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+    }
+
+    #dalanta-company-formation-page th {
+      background: var(--dalanta-black) !important;
+      color: var(--dalanta-white) !important;
+      font-weight: 850 !important;
+    }
+
+    #dalanta-company-formation-page td {
+      color: var(--dalanta-muted) !important;
+    }
+
+    #dalanta-company-formation-page td strong {
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-warning {
+      padding: 22px !important;
+      border-radius: 20px !important;
+      border-left: 6px solid var(--dalanta-purple) !important;
+      background: var(--dalanta-white) !important;
+      box-shadow: var(--dalanta-shadow) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-faq-list {
+      display: grid !important;
+      gap: 14px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-faq-item {
+      padding: 22px !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-final-cta {
+      background: var(--dalanta-light) !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-final-cta h2,
+    #dalanta-company-formation-page .dalanta-final-cta p {
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-final-cta .dalanta-button {
+      background: var(--dalanta-black) !important;
+      border-color: var(--dalanta-black) !important;
+      color: var(--dalanta-white) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-final-cta .dalanta-button-secondary {
+      background: var(--dalanta-white) !important;
+      border-color: var(--dalanta-border) !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-company-formation-page .dalanta-check-list li::before {
+      content: "✓" !important;
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      color: var(--dalanta-green) !important;
+      font-weight: 900 !important;
+    }
+
+    @media (max-width: 1024px) {
+      #dalanta-company-formation-page .dalanta-section,
+      #dalanta-company-formation-page .dalanta-hero {
+        padding: 52px 18px !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-hero-grid,
+      #dalanta-company-formation-page .dalanta-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-trust-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #dalanta-company-formation-page .dalanta-section,
+      #dalanta-company-formation-page .dalanta-hero {
+        padding: 40px 16px !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-hero-grid,
+      #dalanta-company-formation-page .dalanta-grid-2,
+      #dalanta-company-formation-page .dalanta-grid-3,
+      #dalanta-company-formation-page .dalanta-grid-4,
+      #dalanta-company-formation-page .dalanta-trust-strip {
+        grid-template-columns: 1fr !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-hero-actions {
+        flex-direction: column !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-button,
+      #dalanta-company-formation-page .dalanta-button-secondary {
+        width: 100% !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-lead {
+        font-size: 17px !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-step {
+        padding: 70px 20px 20px !important;
+      }
+
+      #dalanta-company-formation-page .dalanta-step::before {
+        left: 20px !important;
+        top: 20px !important;
+      }
+    }
+  </style>
+
+  <section class="dalanta-hero" id="top">
+    <div class="dalanta-inner">
+      <div class="dalanta-hero-grid">
+        <div>
+          <p class="dalanta-eyebrow">Estonia company formation</p>
+          <h1>Estonia Company Formation for e-Residents and Remote Founders</h1>
+          <p class="dalanta-lead">
+            Registering an Estonian OÜ is usually a digital process, but the right setup depends on who owns the company, who manages it, whether all founders can sign digitally, and whether a legal address and contact person are required. Address in Estonia by Dalanta helps founders choose the practical route and keep the Estonia-side setup clear from the beginning.
+          </p>
+          <p class="dalanta-route-helper">
+            Choose the route that fits your setup: digital formation for founders who can sign electronically, a coordinated route for multiple shareholders, or a notary route where digital signing is not suitable. The appropriate route depends on the company details and required checks.
+          </p>
+          <div class="dalanta-hero-actions">
+            <a class="dalanta-button" href="#formation-routes">Choose your formation route</a>
+            <a class="dalanta-button-secondary" href="https://addressinestonia.com/toode/company-formation-with-e-residency/">View e-Residency formation package</a>
+          </div>
+        </div>
+
+        <aside class="dalanta-info-card" aria-label="Company formation quick facts">
+          <p><strong>Public service brand:</strong><br>Address in Estonia by Dalanta</p>
+          <p><strong>Legal provider:</strong><br>Dalanta OÜ, registry code 14330221</p>
+          <p><strong>Service legal address:</strong><br>Tartu mnt 67/1-13b, 10115 Tallinn, Estonia</p>
+          <p><strong>Dalanta office address:</strong><br>Pärnu mnt 105, 11312 Tallinn, Estonia</p>
+          <p><strong>Licence:</strong><br>FIU000248</p>
+          <p><strong>Typical state fee:</strong><br>Public OÜ incorporation state fee: EUR 265</p>
+        </aside>
+      </div>
+
+      <div class="dalanta-trust-strip" aria-label="Trust and provider facts">
+        <div class="dalanta-trust-item">
+          <span>Licensed provider</span>
+          <strong>FIU licence FIU000248</strong>
+        </div>
+        <div class="dalanta-trust-item">
+          <span>Legal entity</span>
+          <strong>Dalanta OÜ, registry code 14330221</strong>
+        </div>
+        <div class="dalanta-trust-item">
+          <span>Public brand</span>
+          <strong>Address in Estonia by Dalanta</strong>
+        </div>
+        <div class="dalanta-trust-item">
+          <span>Service legal address</span>
+          <strong>Tartu mnt 67/1-13b, 10115 Tallinn, Estonia</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="quick-answer">
+    <div class="dalanta-inner dalanta-narrow">
+      <div class="dalanta-quick-answer">
+        <p class="dalanta-card-label">Quick answer</p>
+        <h2>How does company formation in Estonia work?</h2>
+        <p>
+          An OÜ is an Estonian private limited company. Company formation in Estonia usually means establishing an OÜ in the e-Business Register, paying the state fee, signing the petition digitally or through a notary route, and adding a legal address and contact person where required. A single-founder company is usually simpler. A multi-shareholder OÜ needs clearer decisions about ownership percentages, board roles, signing ability, and share capital before registration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="toc">
+    <div class="dalanta-inner dalanta-narrow">
+      <nav class="dalanta-toc" aria-labelledby="dalanta-toc-heading">
+        <p class="dalanta-card-label">Contents</p>
+        <h2 id="dalanta-toc-heading">On this page</h2>
+        <ol>
+          <li><a href="#formation-routes">Choose your setup route</a></li>
+          <li><a href="#multi-shareholder">Multi-shareholder OÜ formation</a></li>
+          <li><a href="#standard-steps">Standard e-Residency formation steps</a></li>
+          <li><a href="#multi-shareholder-steps">Multi-shareholder formation steps</a></li>
+          <li><a href="#costs">Costs and included services</a></li>
+          <li><a href="#legal-address">Legal address and contact person</a></li>
+          <li><a href="#notary-route">When a notary route may be better</a></li>
+          <li><a href="#after-registration">After registration</a></li>
+          <li><a href="#provider-details">Provider details</a></li>
+          <li><a href="#sources">Official sources</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="formation-routes">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">Choose your route</p>
+      <h2>Choose the right Estonia company formation route</h2>
+      <p>
+        The right route depends on whether you already have e-Residency, whether every founder can sign digitally, how many shareholders the company will have, and whether you need only company formation or also legal address and contact person service.
+      </p>
+
+      <div class="dalanta-grid-4">
+        <article class="dalanta-route-card">
+          <p class="dalanta-card-label">Digital route</p>
+          <h3>I have e-Residency and want online formation</h3>
+          <p>Use this route if the founder or founders can sign digitally and want Address in Estonia by Dalanta to support the setup package.</p>
+          <a class="dalanta-button" href="https://addressinestonia.com/toode/company-formation-with-e-residency/">View e-Residency formation package</a>
+        </article>
+
+        <article class="dalanta-route-card">
+          <p class="dalanta-card-label">Notary route</p>
+          <h3>I need a notary-based formation route</h3>
+          <p>Use this route when the digital route is not suitable, a founder cannot sign digitally, or the ownership setup needs more coordination.</p>
+          <a class="dalanta-button" href="https://addressinestonia.com/toode/company-formation-through-a-notary/">View notary formation route</a>
+        </article>
+
+        <article class="dalanta-route-card">
+          <p class="dalanta-card-label">Address only</p>
+          <h3>I already have a company</h3>
+          <p>If your OÜ already exists, you may only need legal address and licensed contact person service rather than full company formation.</p>
+          <a class="dalanta-button" href="https://addressinestonia.com/virtual-office-in-estonia/">View legal address service</a>
+        </article>
+
+        <article class="dalanta-route-card">
+          <p class="dalanta-card-label">Post-formation</p>
+          <h3>I need banking or accounting next</h3>
+          <p>After registration, most founders need to plan banking, bookkeeping, VAT/EORI, and annual report obligations.</p>
+          <a class="dalanta-button" href="https://addressinestonia.com/business-bank-account-estonian-company/">Review bank account options</a>
+        </article>
+      </div>
+      <p class="dalanta-related-links">
+        Already have an Estonian company? Review the <a href="https://addressinestonia.com/switch-service-provider-estonia/">legal address and contact person provider switch guide</a>, or compare the <a href="https://addressinestonia.com/estonia-virtual-office-pricing/">current legal address package prices</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="multi-shareholder">
+    <div class="dalanta-inner">
+      <div class="dalanta-grid-2">
+        <div>
+          <p class="dalanta-card-label">Co-founders</p>
+          <h2>Can an Estonian OÜ have multiple shareholders?</h2>
+          <p>
+            Yes. An Estonian OÜ can have more than one shareholder. A multi-shareholder company can work well for co-founders, investor-backed teams, and cross-border founder groups, but the setup should be agreed clearly before registration.
+          </p>
+          <p>
+            Address in Estonia by Dalanta accepts multi-shareholder formation cases. There is no additional Dalanta service fee solely because the OÜ has multiple individual shareholders; the same formation package price applies. If the case requires a notary, translations, powers of attorney, or other third-party work, those costs may be separate.
+          </p>
+          <p>
+            Shareholders and board members are not always the same people. The shareholders own the company. The board manages and represents the company. In a simple founder-owned OÜ, the same person may be both shareholder and board member, but multi-founder companies should decide this carefully before filing.
+          </p>
+        </div>
+
+        <div class="dalanta-card">
+          <h3>Prepare before registering</h3>
+          <ul class="dalanta-check-list">
+            <li>Shareholder names and ownership percentages</li>
+            <li>Board member or board members</li>
+            <li>Share capital amount and contribution plan</li>
+            <li>Company name and planned activity field</li>
+            <li>Whether every founder can sign digitally</li>
+            <li>Legal address and contact person setup</li>
+            <li>Banking, accounting, and reporting expectations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="standard-steps">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">Standard process</p>
+      <h2>Standard e-Residency online formation steps</h2>
+      <p>
+        This is the typical sequence for a straightforward online OÜ registration. Exact steps can vary depending on the founder, ownership structure, Business Register requirements, and whether additional review is needed.
+      </p>
+
+      <div class="dalanta-step-list">
+        <article class="dalanta-step">
+          <h3>Confirm shareholders and board members</h3>
+          <p>Decide who will own the company and who will represent it as board member or board members.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Decide share capital and ownership split</h3>
+          <p>Choose the share capital amount and, if there is more than one shareholder, the percentage split.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Choose legal address and contact person service</h3>
+          <p>Foreign-managed Estonian companies often need a legal address and licensed contact person service in Estonia.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Prepare company name and activity field</h3>
+          <p>Choose the company name and planned business activity before starting the registration petition.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Submit the registration application</h3>
+          <p>Complete the application in the e-Business Register or use the relevant notary route if digital formation is not suitable.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Choose whether to apply for VAT registration</h3>
+          <p>A VAT registration application can be included in the OÜ first-entry petition or submitted later through e-MTA. Approval is decided by the Estonian Tax and Customs Board. Follow the <a href="https://addressinestonia.com/vat-registration-in-estonia/">VAT registration in Estonia guide</a> if you apply after formation.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Pay the state fee</h3>
+          <p>The public OÜ incorporation state fee is EUR 265.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Sign digitally</h3>
+          <p>For fully online incorporation, every founder, shareholder, and board member who must sign the application needs a valid digital ID accepted by Estonian e-services, such as an Estonian ID card, e-Residency digital ID, Mobile-ID, or Smart-ID.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Wait for the registration decision</h3>
+          <p>The Business Register reviews the application, and registration remains subject to its decision.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Set up banking, accounting, VAT or EORI if needed</h3>
+          <p>After registration, plan operational setup before invoices, VAT-sensitive activity, customs activity, or reporting deadlines become urgent.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="multi-shareholder-steps">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">Multi-shareholder process</p>
+      <h2>Multi-shareholder Estonian OÜ formation steps</h2>
+      <p>
+        Multi-shareholder setup needs more coordination than a one-founder OÜ. The main risk is not the registration form itself, but unclear ownership, missing signatures, or inconsistent details between founders.
+      </p>
+
+      <div class="dalanta-step-list">
+        <article class="dalanta-step">
+          <h3>Confirm all shareholders and ownership percentages</h3>
+          <p>Agree the ownership split before filing. Avoid leaving the split vague until the registration step.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Decide who will be board member or board members</h3>
+          <p>Board members manage and represent the OÜ. They do not have to match the shareholder list exactly.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Check whether every founder can sign digitally</h3>
+          <p>For fully online incorporation, every required founder, shareholder, and board-member signer needs an accepted Estonian digital ID. If one or more required signers cannot sign digitally, the notary route or another appropriate process should be considered.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Agree how share capital will be contributed</h3>
+          <p>Clarify the contribution plan and avoid contradictions between the founders' agreement and registry information.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Prepare articles and company details consistently</h3>
+          <p>Company name, board details, address, share capital, and shareholder details should match across the application.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Add legal address and contact person service</h3>
+          <p>Use Address in Estonia by Dalanta where you need a compliant Estonia-side address and licensed contact person service.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Coordinate signatures or choose a notary route</h3>
+          <p>Multi-founder signing can take longer, especially when founders are in different countries.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Submit and pay the state fee</h3>
+          <p>Submit the petition only when all core details are agreed and ready for signature.</p>
+        </article>
+        <article class="dalanta-step">
+          <h3>Arrange post-registration banking, accounting, and reporting</h3>
+          <p>Agree who handles operational admin after registration so compliance does not become unclear later.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="costs">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">Costs</p>
+      <h2>Estonia company formation costs and service options</h2>
+      <p>
+        Founders should separate Estonian state fees from Address in Estonia by Dalanta service fees. VAT treatment can depend on customer location and VAT status, so the examples below are for orientation.
+      </p>
+
+      <div class="dalanta-table-wrap">
+        <table>
+          <caption>Current formation-related costs shown on this page</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cost item</th>
+              <th scope="col">Visible amount</th>
+              <th scope="col">What it covers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Public OÜ incorporation state fee</strong></td>
+              <td>EUR 265</td>
+              <td>State fee for registering a private limited company where the public OÜ route applies.</td>
+            </tr>
+            <tr>
+              <td><strong>Multi-shareholder handling</strong></td>
+              <td>No additional Dalanta fee</td>
+              <td>No additional service fee solely because the OÜ has multiple individual shareholders. Case-specific notary or third-party costs can still be separate.</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://addressinestonia.com/toode/legal-address-1-year-package/">1-year legal address + contact person package</a></strong></td>
+              <td>EUR 124 + VAT</td>
+              <td>Address in Estonia by Dalanta legal address and licensed contact person service for one year.</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://addressinestonia.com/toode/legal-address-5-year-package/">5-year legal address + contact person package</a></strong></td>
+              <td>EUR 545 + VAT</td>
+              <td>Longer-term Address in Estonia by Dalanta package with fewer renewals.</td>
+            </tr>
+            <tr>
+              <td><strong>Accounting, VAT, EORI, annual report</strong></td>
+              <td>Quoted or ordered separately</td>
+              <td>Operational and compliance work after registration, depending on activity and company needs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="legal-address">
+    <div class="dalanta-inner">
+      <div class="dalanta-grid-2">
+        <div>
+          <p class="dalanta-card-label">Legal address</p>
+          <h2>Legal address and contact person in company formation</h2>
+          <p>
+            An Estonian company needs a registered address. If the board is located outside Estonia, a licensed contact person may also be required. Address in Estonia by Dalanta provides <a href="https://addressinestonia.com/virtual-office-in-estonia/">legal address and licensed contact person service</a> for Estonian companies.
+          </p>
+          <p>
+            The service legal address provided for registry use is Tartu mnt 67/1-13b, 10115 Tallinn, Estonia. The legal provider is Dalanta OÜ, whose office address is Pärnu mnt 105, 11312 Tallinn, Estonia. Use the exact legal address and contact person details supplied during onboarding so the Business Register application matches your service instructions.
+          </p>
+        </div>
+
+        <div class="dalanta-card">
+          <h3>Provider details</h3>
+          <ul class="dalanta-check-list">
+            <li>Public brand: Address in Estonia by Dalanta</li>
+            <li>Legal provider: Dalanta OÜ</li>
+            <li>Registry code: 14330221</li>
+            <li>FIU licence: FIU000248</li>
+            <li>Service legal address: Tartu mnt 67/1-13b, 10115 Tallinn, Estonia</li>
+            <li>Dalanta office address: Pärnu mnt 105, 11312 Tallinn, Estonia</li>
+            <li>Email: info@addressinestonia.com</li>
+            <li>Phone: +372 5336 3502</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="notary-route">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">Notary route</p>
+      <h2>When a notary route may be better</h2>
+      <p>
+        The e-Residency online route is often convenient, but it is not the only route. A notary-based formation route may be worth reviewing if not all founders can sign digitally, if a power of attorney is involved, or if the ownership structure needs more careful coordination.
+      </p>
+
+      <div class="dalanta-grid-3">
+        <article class="dalanta-card">
+          <h3>Not all founders can sign digitally</h3>
+          <p>If one founder cannot sign with an accepted digital ID, the online process may not be the best fit.</p>
+        </article>
+        <article class="dalanta-card">
+          <h3>Ownership is more complex</h3>
+          <p>Multi-shareholder companies should avoid rushed filings where ownership or board roles are unclear.</p>
+        </article>
+        <article class="dalanta-card">
+          <h3>Power of attorney is involved</h3>
+          <p>If someone signs or acts for another person, the process should be checked carefully before proceeding.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="after-registration">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">After registration</p>
+      <h2>What happens after the company is registered?</h2>
+      <p>
+        Registration is the start of the company, not the end of the setup. Once the OÜ is registered, founders usually need to confirm accounting, banking, tax, VAT/EORI, and annual report responsibilities.
+      </p>
+
+      <div class="dalanta-grid-4">
+        <article class="dalanta-card">
+          <h3>Business bank account</h3>
+          <p>Compare banking and fintech options for your Estonian OÜ. Availability remains subject to each provider’s eligibility and onboarding checks.</p>
+          <a class="dalanta-button-secondary" href="https://addressinestonia.com/business-bank-account-estonian-company/">Banking guide</a>
+        </article>
+        <article class="dalanta-card">
+          <h3>Monthly accounting</h3>
+          <p>Plan bookkeeping before transactions, VAT, payroll, or reporting becomes urgent.</p>
+          <a class="dalanta-button-secondary" href="https://addressinestonia.com/monthly-accounting-estonia/">Accounting guide</a>
+        </article>
+        <article class="dalanta-card">
+          <h3>Share capital</h3>
+          <p>Understand share capital contribution rules and practical timing.</p>
+          <a class="dalanta-button-secondary" href="https://addressinestonia.com/share-capital-contribution-ou/">Share capital guide</a>
+        </article>
+        <article class="dalanta-card">
+          <h3>Annual report</h3>
+          <p>Every Estonian company must pay attention to annual reporting duties.</p>
+          <a class="dalanta-button-secondary" href="https://addressinestonia.com/annual-report-estonia/">Annual report guide</a>
+        </article>
+      </div>
+      <p class="dalanta-related-links">
+        VAT registration can be requested with the company’s first-entry petition or applied for after formation. If you apply later, follow the <a href="https://addressinestonia.com/vat-registration-in-estonia/">VAT registration in Estonia guide</a>. Registration remains subject to the Estonian Tax and Customs Board’s review.
+      </p>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="provider-details">
+    <div class="dalanta-inner">
+      <div class="dalanta-warning">
+        <p class="dalanta-card-label">Provider facts</p>
+        <h2>About Address in Estonia by Dalanta</h2>
+        <p>
+          Address in Estonia by Dalanta is the public service brand for legal address, licensed contact person, virtual office, and Estonian company support services. The legal provider behind the service is Dalanta OÜ.
+        </p>
+        <div class="dalanta-grid-2">
+          <div>
+            <h3>Legal provider</h3>
+            <ul class="dalanta-check-list">
+              <li>Dalanta OÜ</li>
+              <li>Registry code 14330221</li>
+              <li>FIU licence FIU000248</li>
+              <li>Office address: Pärnu mnt 105, 11312 Tallinn, Estonia</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Useful links</h3>
+            <ul class="dalanta-check-list">
+              <li><a href="https://marketplace.e-resident.gov.ee/service-providers/dalanta/">Official e-Residency Marketplace profile</a></li>
+              <li><a href="https://www.linkedin.com/company/addressinestonia">LinkedIn company page</a></li>
+              <li><a href="https://www.facebook.com/addressinestonia">Facebook page</a></li>
+              <li><a href="https://www.google.com/maps/place/?q=place_id:ChIJDx69-pWUkkYRggUOxwKUORY">Google Maps location</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="sources">
+    <div class="dalanta-inner dalanta-narrow">
+      <div class="dalanta-card">
+        <p class="dalanta-card-label">Verification</p>
+        <h2>Official sources for this guide</h2>
+        <p>
+          Legal and registry information on this page was last reviewed on 20 August 2026. Requirements can depend on the company’s management, ownership, address, and signing setup.
+        </p>
+        <ul class="dalanta-check-list">
+          <li><a href="https://ariregister.rik.ee/eng/application/start">Estonian e-Business Register: private limited company establishment and state fee</a></li>
+          <li><a href="https://learn.e-resident.gov.ee/hc/en-gb/articles/360000624838-5-steps-to-register-a-company-online">e-Residency Knowledge Base: online company registration and signer requirements</a></li>
+          <li><a href="https://learn.e-resident.gov.ee/hc/en-gb/articles/360000866837-Single-vs-multi-shareholder-company">e-Residency Knowledge Base: single- and multi-shareholder companies</a></li>
+          <li><a href="https://learn.e-resident.gov.ee/hc/en-gb/articles/360000624858-Contact-person-legal-address">e-Residency Knowledge Base: contact person and legal address</a></li>
+          <li><a href="https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/registration-vat-payer">Estonian Tax and Customs Board: VAT registration</a></li>
+          <li><a href="https://marketplace.e-resident.gov.ee/service-providers/dalanta/">Official e-Residency Marketplace profile for Address in Estonia by Dalanta</a></li>
+        </ul>
+        <p>
+          Service prices are maintained on the linked Address in Estonia product pages. Recheck the official sources and product pages if a state fee, rule, provider detail, VAT treatment, or service price changes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="faq">
+    <div class="dalanta-inner">
+      <p class="dalanta-card-label">FAQ</p>
+      <h2>Estonia company formation FAQ</h2>
+
+      <div class="dalanta-faq-list">
+        <article class="dalanta-faq-item">
+          <h3>Can an Estonian OÜ have more than one shareholder?</h3>
+          <p>Yes. Address in Estonia by Dalanta accepts multi-shareholder formation cases and does not charge an additional service fee solely because the OÜ has multiple individual shareholders. Before registration, agree the ownership percentages, share capital, board roles, and signing process. Case-specific notary or third-party costs can be separate.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>Do shareholders and board members need to be the same people?</h3>
+          <p>No. Shareholders own the company, while board members manage and represent it. In simple founder-owned companies, the same person may be both, but this is not required in every setup.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>Do all shareholders need e-Residency?</h3>
+          <p>For fully online incorporation, every founder, shareholder, and board member who must sign the application needs a valid digital ID accepted by Estonian e-services, such as an Estonian ID card, e-Residency digital ID, Mobile-ID, or Smart-ID. If a required signer cannot sign digitally, a notary route or another appropriate process should be considered.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>Can VAT registration be requested during company formation?</h3>
+          <p>Yes. The VAT registration application can be included in the OÜ first-entry petition, or the company can apply later through e-MTA. Approval is subject to the Estonian Tax and Customs Board’s review. See the <a href="https://addressinestonia.com/vat-registration-in-estonia/">VAT registration in Estonia guide</a>.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>Can I form an Estonian OÜ without e-Residency?</h3>
+          <p>A notary-based formation route may be possible when the digital e-Residency route is not suitable. The appropriate route depends on the founders, ownership structure, documents, and signing arrangements.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>Does an Estonian company need a legal address?</h3>
+          <p>Yes. An Estonian company needs a registered address. If the board is outside Estonia, a licensed contact person may also be required.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>What is the public OÜ incorporation state fee?</h3>
+          <p>The public OÜ incorporation state fee shown on this page is EUR 265. Service fees, VAT, notary costs, accounting, and other support can be separate.</p>
+        </article>
+        <article class="dalanta-faq-item">
+          <h3>Who is the legal provider behind Address in Estonia by Dalanta?</h3>
+          <p>The legal provider is Dalanta OÜ, registry code 14330221, FIU licence FIU000248. Its office address is Pärnu mnt 105, 11312 Tallinn, Estonia. The service legal address offered for registry use is Tartu mnt 67/1-13b, 10115 Tallinn, Estonia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-final-cta" id="start">
+    <div class="dalanta-inner dalanta-narrow">
+      <p class="dalanta-card-label">Next step</p>
+      <h2>Ready to set up your Estonian company with Address in Estonia by Dalanta?</h2>
+      <p>
+        If you already have an active e-Residency card and want the digital route, use the company formation package. If you mainly need legal address and contact person service, compare the 1-year and 5-year package options before ordering.
+      </p>
+      <div class="dalanta-hero-actions">
+        <a class="dalanta-button" href="https://addressinestonia.com/toode/company-formation-with-e-residency/">View e-Residency formation package</a>
+        <a class="dalanta-button-secondary" href="https://addressinestonia.com/estonia-virtual-office-pricing/">View legal address package pricing</a>
+        <a class="dalanta-button-secondary" href="https://addressinestonia.com/contact/">Ask which route fits your case</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rank Math remains the source for WebPage, Organization and breadcrumb schema. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://addressinestonia.com/estonia-company-formation/#service",
+        "url": "https://addressinestonia.com/estonia-company-formation/",
+        "name": "Estonia company formation support",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://addressinestonia.com/#organization",
+          "name": "Dalanta OÜ",
+          "alternateName": "Address in Estonia by Dalanta",
+          "url": "https://addressinestonia.com/"
+        },
+        "brand": {
+          "@type": "Brand",
+          "name": "Address in Estonia by Dalanta"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Estonia"
+        },
+        "serviceType": "Company formation support, legal address and contact person service",
+        "subjectOf": [
+          {
+            "@type": "WebPage",
+            "name": "Estonian e-Business Register establishment information",
+            "url": "https://ariregister.rik.ee/eng/application/start"
+          },
+          {
+            "@type": "WebPage",
+            "name": "e-Residency online company registration and signer guidance",
+            "url": "https://learn.e-resident.gov.ee/hc/en-gb/articles/360000624838-5-steps-to-register-a-company-online"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Estonian Tax and Customs Board VAT registration guidance",
+            "url": "https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/registration-vat-payer"
+          },
+          {
+            "@type": "WebPage",
+            "name": "e-Residency contact person and legal address guidance",
+            "url": "https://learn.e-resident.gov.ee/hc/en-gb/articles/360000624858-Contact-person-legal-address"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Official e-Residency Marketplace profile for Address in Estonia by Dalanta",
+            "url": "https://marketplace.e-resident.gov.ee/service-providers/dalanta/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://addressinestonia.com/estonia-company-formation/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can an Estonian OÜ have more than one shareholder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Address in Estonia by Dalanta accepts multi-shareholder formation cases and does not charge an additional service fee solely because the OÜ has multiple individual shareholders. Before registration, agree the ownership percentages, share capital, board roles, and signing process. Case-specific notary or third-party costs can be separate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do shareholders and board members need to be the same people?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Shareholders own the company, while board members manage and represent it. In simple founder-owned companies, the same person may be both, but this is not required in every setup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do all shareholders need e-Residency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For fully online incorporation, every founder, shareholder, and board member who must sign the application needs a valid digital ID accepted by Estonian e-services, such as an Estonian ID card, e-Residency digital ID, Mobile-ID, or Smart-ID. If a required signer cannot sign digitally, a notary route or another appropriate process should be considered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can VAT registration be requested during company formation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The VAT registration application can be included in the OÜ first-entry petition, or the company can apply later through e-MTA. Approval is subject to the Estonian Tax and Customs Board's review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I form an Estonian OÜ without e-Residency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A notary-based formation route may be possible when the digital e-Residency route is not suitable. The appropriate route depends on the founders, ownership structure, documents, and signing arrangements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does an Estonian company need a legal address?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. An Estonian company needs a registered address. If the board is outside Estonia, a licensed contact person may also be required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the public OÜ incorporation state fee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The public OÜ incorporation state fee shown on this page is EUR 265. Service fees, VAT, notary costs, accounting, and other support can be separate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is the legal provider behind Address in Estonia by Dalanta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The legal provider is Dalanta OÜ, registry code 14330221, FIU licence FIU000248. Its office address is Pärnu mnt 105, 11312 Tallinn, Estonia. The service legal address offered for registry use is Tartu mnt 67/1-13b, 10115 Tallinn, Estonia."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</div>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Address in Estonia SEO Agent
  * Description: WordPress foundation for the future Address in Estonia Growth Agent.
- * Version: 0.1.0
+ * Version: 0.5.24
  * Author: Dalanta OÜ
  * Text Domain: addressinestonia-seo-agent
  */
@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('AISEA_VERSION', '0.1.0');
+define('AISEA_VERSION', '0.5.24');
 define('AISEA_FILE', __FILE__);
 define('AISEA_PATH', plugin_dir_path(__FILE__));
 define('AISEA_URL', plugin_dir_url(__FILE__));

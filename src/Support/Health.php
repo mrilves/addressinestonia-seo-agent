@@ -6,32 +6,24 @@ final class Health
 {
     public function snapshot(): array
     {
-        $settings = Options::get_settings();
+        $dashboard = (new DashboardSummary())->build();
+        $checks = [];
+        foreach ((array) ($dashboard['sources'] ?? []) as $source) {
+            $checks[] = [
+                'label' => (string) ($source['label'] ?? ''),
+                'state' => strtoupper((string) ($source['state_label'] ?? 'unknown')),
+                'detail' => empty($source['captured_at'])
+                    ? 'No saved snapshot; scheduled ' . (string) ($source['schedule'] ?? '') . '.'
+                    : 'Last captured ' . (string) $source['captured_at'] . '; scheduled ' . (string) ($source['schedule'] ?? '') . '.',
+            ];
+        }
+
         $snapshot = [
-            'status_label' => $this->status_label(),
-            'status_detail' => 'Plugin foundation is installed. Task -1 tracking proof is the next manual gate.',
-            'checks' => [
-                [
-                    'label' => 'Plugin bootstrap',
-                    'state' => defined('AISEA_VERSION') ? 'OK' : 'MISSING',
-                    'detail' => 'Main plugin constants are loaded.',
-                ],
-                [
-                    'label' => 'Settings storage',
-                    'state' => !empty($settings) ? 'OK' : 'EMPTY',
-                    'detail' => 'Foundation options are available for the plugin.',
-                ],
-                [
-                    'label' => 'Tracking proof',
-                    'state' => 'READY',
-                    'detail' => 'Dedicated Task -1 checklist is available in the admin menu.',
-                ],
-                [
-                    'label' => 'Live integrations',
-                    'state' => 'BLOCKED',
-                    'detail' => 'No external APIs are connected in this scaffold.',
-                ],
-            ],
+            'status_label' => (string) ($dashboard['phase']['label'] ?? 'Task -1 evidence gate'),
+            'status_detail' => (string) ($dashboard['overall']['detail'] ?? ''),
+            'checks' => $checks,
+            'automatic_refresh' => (array) ($dashboard['automatic_refresh'] ?? []),
+            'captured_at' => gmdate('c'),
         ];
 
         Options::update_option(Options::LAST_HEALTH_KEY, $snapshot, false);
@@ -41,12 +33,22 @@ final class Health
 
     public function status_label(): string
     {
-        $settings = Options::get_settings();
-
-        if (($settings['status'] ?? '') === 'ready-for-tracking-proof') {
-            return 'Ready for tracking proof';
+        $phase_zero = (new PhaseZeroDecisionRepository())->latest();
+        if (
+            'COMPLETE' === strtoupper((string) ($phase_zero['decision'] ?? ''))
+            && 'passed' === (string) ($phase_zero['guardrail_status'] ?? '')
+        ) {
+            return 'Phase 1 active';
         }
 
-        return 'Parked foundation';
+        $task = (new TaskMinusOneDecisionRepository())->latest();
+        if (
+            'GO' === strtoupper((string) ($task['decision'] ?? ''))
+            && 'passed' === (string) ($task['guardrail_status'] ?? '')
+        ) {
+            return 'Phase 0 active';
+        }
+
+        return 'Task -1 evidence gate';
     }
 }

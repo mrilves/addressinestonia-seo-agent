@@ -31,8 +31,6 @@ final class ConnectorTester
         switch ($key) {
             case 'woocommerce':
                 return $this->test_woocommerce($definition, $settings);
-            case 'woocommerce_paypal_payments':
-                return $this->test_woocommerce_paypal($definition, $settings);
             case 'makecommerce':
                 return $this->test_makecommerce($definition, $settings);
             case 'wpforms':
@@ -56,6 +54,12 @@ final class ConnectorTester
             case 'cookieyes':
                 return $this->test_plugin_presence($definition, 'CookieYes', [
                     'defined' => defined('COOKIEYES_VERSION'),
+                    // CookieYes | GDPR Cookie Consent uses the historic
+                    // cookie-law-info plugin slug and exposes this class in
+                    // current releases. Keep the legacy marker as a fallback
+                    // for installations that expose it instead.
+                    'class_exists' => class_exists('Cookie_Law_Info'),
+                    'legacy_defined' => defined('CLI_VERSION') || defined('CLI_PLUGIN_VERSION'),
                 ]);
             case 'trustindex':
                 return $this->test_plugin_presence($definition, 'Trustindex.io', [
@@ -93,6 +97,11 @@ final class ConnectorTester
                 return $this->test_configured_external($definition, $settings, ['property_id', 'measurement_id', 'client_id', 'client_secret', 'refresh_token']);
             case 'search-console':
                 return $this->test_configured_external($definition, $settings, ['property_url', 'client_id', 'client_secret', 'refresh_token']);
+            case 'clarity':
+                if (defined('AISEA_CLARITY_API_TOKEN') && '' !== trim((string) constant('AISEA_CLARITY_API_TOKEN'))) {
+                    $settings['api_token'] = 'configured-via-wp-config';
+                }
+                return $this->test_configured_external($definition, $settings, ['api_token']);
             case 'dataverse':
                 return $this->test_configured_external($definition, $settings, ['environment_url', 'tenant_id', 'client_id', 'client_secret']);
             default:
@@ -117,42 +126,6 @@ final class ConnectorTester
             'phase' => $definition['phase'],
             'include_refunds' => !empty($settings['include_refunds']) ? 'yes' : 'no',
             'include_tax' => !empty($settings['include_tax']) ? 'yes' : 'no',
-        ]);
-    }
-
-    private function test_woocommerce_paypal(array $definition, array $settings): array
-    {
-        if (!class_exists('WooCommerce')) {
-            return $this->result('fail', 'WooCommerce not detected', 'WooCommerce is required before gateway metadata can be inspected.', [
-                'bucket' => $definition['bucket'],
-                'phase' => $definition['phase'],
-            ]);
-        }
-
-        $gateways = function_exists('wc_get_payment_gateways') ? wc_get_payment_gateways() : null;
-        $payment_gateways = is_object($gateways) && method_exists($gateways, 'payment_gateways') ? $gateways->payment_gateways() : [];
-        $gateway_id = (string) ($settings['gateway_id'] ?? 'woocommerce_paypal_payments');
-        $detected = false;
-        foreach ($payment_gateways as $gateway) {
-            $id = is_object($gateway) && isset($gateway->id) ? (string) $gateway->id : '';
-            if ($id === $gateway_id || false !== strpos($id, 'paypal')) {
-                $detected = true;
-                break;
-            }
-        }
-
-        if ($detected) {
-            return $this->result('pass', 'PayPal gateway detected', 'WooCommerce exposes a PayPal-backed gateway that can be used as a supporting payment signal.', [
-                'bucket' => $definition['bucket'],
-                'phase' => $definition['phase'],
-                'gateway_id' => $gateway_id,
-            ]);
-        }
-
-        return $this->result('warn', 'PayPal gateway not detected', 'WooCommerce is available, but no PayPal gateway matching the configured ID was found.', [
-            'bucket' => $definition['bucket'],
-            'phase' => $definition['phase'],
-            'gateway_id' => $gateway_id,
         ]);
     }
 
@@ -227,7 +200,7 @@ final class ConnectorTester
             ]);
         }
 
-        return $this->result('warn', $definition['label'] . ' configured locally', 'Connection fields are present, but no external API call was executed in this build.', [
+        return $this->result('warn', $definition['label'] . ' configured locally', 'Connection fields are present. Use the connector-specific read-only refresh action to execute an explicit live validation.', [
             'bucket' => $definition['bucket'],
             'phase' => $definition['phase'],
             'configured_fields' => $required_fields,

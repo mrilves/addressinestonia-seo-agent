@@ -1,0 +1,1025 @@
+<!--
+Maintained provider-switch page template.
+Target URL: https://addressinestonia.com/switch-service-provider-estonia/
+Use with [aisea_switch_service_provider_page] in one Elementor Shortcode widget.
+The shortcode does not set the SEO title or meta description; maintain those in Rank Math.
+-->
+
+<div id="dalanta-switch-page" role="region" aria-label="Change legal address and switch service provider in Estonia">
+  <style>
+    #dalanta-switch-page,
+    #dalanta-switch-page * {
+      box-sizing: border-box !important;
+    }
+
+    #dalanta-switch-page {
+      --dalanta-black: #000000;
+      --dalanta-charcoal: #232323;
+      --dalanta-light: #f6f6f6;
+      --dalanta-white: #ffffff;
+      --dalanta-green: #30e87a;
+      --dalanta-purple: #8080ff;
+      --dalanta-blue: #4dc9ff;
+      --dalanta-border: rgba(35, 35, 35, 0.14);
+      --dalanta-muted: rgba(35, 35, 35, 0.72);
+      --dalanta-shadow: 0 16px 38px rgba(0, 0, 0, 0.06);
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background: var(--dalanta-white) !important;
+      color: var(--dalanta-charcoal) !important;
+      font-family: inherit !important;
+    }
+
+    #dalanta-switch-page h1,
+    #dalanta-switch-page h2,
+    #dalanta-switch-page h3,
+    #dalanta-switch-page p,
+    #dalanta-switch-page ul,
+    #dalanta-switch-page ol,
+    #dalanta-switch-page li,
+    #dalanta-switch-page a,
+    #dalanta-switch-page table,
+    #dalanta-switch-page th,
+    #dalanta-switch-page td,
+    #dalanta-switch-page summary {
+      font-family: inherit !important;
+      letter-spacing: 0 !important;
+    }
+
+    #dalanta-switch-page h1,
+    #dalanta-switch-page h2,
+    #dalanta-switch-page h3,
+    #dalanta-switch-page p,
+    #dalanta-switch-page ul,
+    #dalanta-switch-page ol {
+      margin-top: 0 !important;
+    }
+
+    #dalanta-switch-page a {
+      color: inherit !important;
+    }
+
+    #dalanta-switch-page a:focus-visible,
+    #dalanta-switch-page summary:focus-visible {
+      outline: 3px solid rgba(77, 201, 255, 0.55) !important;
+      outline-offset: 3px !important;
+    }
+
+    #dalanta-switch-page .dalanta-section {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 72px 20px !important;
+      scroll-margin-top: 96px !important;
+    }
+
+    #dalanta-switch-page .dalanta-section-light {
+      background: var(--dalanta-light) !important;
+    }
+
+    #dalanta-switch-page .dalanta-inner {
+      width: 100% !important;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+    }
+
+    #dalanta-switch-page .dalanta-narrow {
+      max-width: 930px !important;
+    }
+
+    #dalanta-switch-page .dalanta-eyebrow {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin: 0 0 14px !important;
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+      font-weight: 800 !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-switch-page .dalanta-eyebrow::before {
+      content: "" !important;
+      width: 10px !important;
+      height: 10px !important;
+      flex: 0 0 10px !important;
+      border-radius: 999px !important;
+      background: var(--dalanta-green) !important;
+    }
+
+    #dalanta-switch-page h1 {
+      max-width: 1000px !important;
+      margin: 0 0 18px !important;
+      font-size: clamp(36px, 5vw, 64px) !important;
+      line-height: 1.02 !important;
+      font-weight: 900 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page h2 {
+      margin: 0 0 18px !important;
+      font-size: clamp(28px, 4vw, 42px) !important;
+      line-height: 1.1 !important;
+      font-weight: 880 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page h3 {
+      margin: 0 0 12px !important;
+      font-size: 20px !important;
+      line-height: 1.25 !important;
+      font-weight: 850 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page p,
+    #dalanta-switch-page li {
+      font-size: 17px !important;
+      line-height: 1.65 !important;
+    }
+
+    #dalanta-switch-page p {
+      margin: 0 0 16px !important;
+      color: var(--dalanta-muted) !important;
+    }
+
+    #dalanta-switch-page .dalanta-lead {
+      max-width: 930px !important;
+      font-size: 19px !important;
+      line-height: 1.6 !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-switch-page .dalanta-hero {
+      padding: 86px 20px 56px !important;
+      background: var(--dalanta-light) !important;
+    }
+
+    #dalanta-switch-page .dalanta-hero-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr) !important;
+      gap: 28px !important;
+      align-items: stretch !important;
+    }
+
+    #dalanta-switch-page .dalanta-panel,
+    #dalanta-switch-page .dalanta-card,
+    #dalanta-switch-page .dalanta-answer,
+    #dalanta-switch-page .dalanta-toc,
+    #dalanta-switch-page .dalanta-notice,
+    #dalanta-switch-page details {
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 18px !important;
+      background: var(--dalanta-white) !important;
+      box-shadow: var(--dalanta-shadow) !important;
+    }
+
+    #dalanta-switch-page .dalanta-panel,
+    #dalanta-switch-page .dalanta-card,
+    #dalanta-switch-page .dalanta-answer,
+    #dalanta-switch-page .dalanta-toc,
+    #dalanta-switch-page .dalanta-notice {
+      padding: 24px !important;
+    }
+
+    #dalanta-switch-page .dalanta-panel {
+      border-top: 6px solid var(--dalanta-green) !important;
+    }
+
+    #dalanta-switch-page .dalanta-panel ul,
+    #dalanta-switch-page .dalanta-card ul {
+      margin: 0 !important;
+      padding-left: 21px !important;
+    }
+
+    #dalanta-switch-page .dalanta-panel li,
+    #dalanta-switch-page .dalanta-card li {
+      margin: 0 0 9px !important;
+      color: var(--dalanta-charcoal) !important;
+    }
+
+    #dalanta-switch-page .dalanta-price-grid,
+    #dalanta-switch-page .dalanta-grid-2,
+    #dalanta-switch-page .dalanta-grid-3 {
+      display: grid !important;
+      gap: 18px !important;
+    }
+
+    #dalanta-switch-page .dalanta-price-grid,
+    #dalanta-switch-page .dalanta-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #dalanta-switch-page .dalanta-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    #dalanta-switch-page .dalanta-price-grid {
+      margin: 28px 0 0 !important;
+    }
+
+    #dalanta-switch-page .dalanta-price {
+      padding: 18px !important;
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 16px !important;
+      background: var(--dalanta-white) !important;
+    }
+
+    #dalanta-switch-page .dalanta-price strong {
+      display: block !important;
+      margin-bottom: 4px !important;
+      font-size: 28px !important;
+      line-height: 1.1 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page .dalanta-price p {
+      margin: 0 !important;
+      font-size: 15px !important;
+    }
+
+    #dalanta-switch-page .dalanta-actions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+      margin: 28px 0 0 !important;
+    }
+
+    #dalanta-switch-page .dalanta-button,
+    #dalanta-switch-page .dalanta-button-secondary {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-height: 50px !important;
+      padding: 13px 18px !important;
+      border-radius: 14px !important;
+      text-decoration: none !important;
+      font-size: 15px !important;
+      line-height: 1.25 !important;
+      font-weight: 850 !important;
+      text-align: center !important;
+    }
+
+    #dalanta-switch-page .dalanta-button {
+      border: 1px solid var(--dalanta-black) !important;
+      background: var(--dalanta-black) !important;
+      color: var(--dalanta-white) !important;
+    }
+
+    #dalanta-switch-page .dalanta-button:hover {
+      border-color: var(--dalanta-green) !important;
+      background: var(--dalanta-green) !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page .dalanta-button-secondary {
+      border: 1px solid var(--dalanta-border) !important;
+      background: var(--dalanta-white) !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page .dalanta-answer {
+      border-left: 6px solid var(--dalanta-green) !important;
+      margin-bottom: 22px !important;
+    }
+
+    #dalanta-switch-page .dalanta-toc ul {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px 24px !important;
+      margin: 14px 0 0 !important;
+      padding-left: 22px !important;
+    }
+
+    #dalanta-switch-page .dalanta-toc a,
+    #dalanta-switch-page .dalanta-inline-link {
+      text-decoration: underline !important;
+      text-decoration-thickness: 1px !important;
+      text-underline-offset: 3px !important;
+    }
+
+    #dalanta-switch-page .dalanta-card {
+      height: 100% !important;
+      border-top: 5px solid var(--dalanta-green) !important;
+    }
+
+    #dalanta-switch-page .dalanta-card-blue {
+      border-top-color: var(--dalanta-blue) !important;
+    }
+
+    #dalanta-switch-page .dalanta-card-purple {
+      border-top-color: var(--dalanta-purple) !important;
+    }
+
+    #dalanta-switch-page .dalanta-notice {
+      margin: 24px 0 0 !important;
+      border-left: 5px solid var(--dalanta-blue) !important;
+      box-shadow: none !important;
+    }
+
+    #dalanta-switch-page .dalanta-notice-warning {
+      border-left-color: var(--dalanta-purple) !important;
+    }
+
+    #dalanta-switch-page .dalanta-notice p:last-child,
+    #dalanta-switch-page .dalanta-card p:last-child,
+    #dalanta-switch-page .dalanta-panel p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    #dalanta-switch-page .dalanta-steps {
+      counter-reset: dalanta-step !important;
+      margin: 28px 0 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+    }
+
+    #dalanta-switch-page .dalanta-steps li {
+      position: relative !important;
+      min-height: 64px !important;
+      margin: 0 0 18px !important;
+      padding: 8px 0 18px 70px !important;
+      border-bottom: 1px solid var(--dalanta-border) !important;
+      color: var(--dalanta-muted) !important;
+    }
+
+    #dalanta-switch-page .dalanta-steps li::before {
+      counter-increment: dalanta-step !important;
+      content: counter(dalanta-step) !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 48px !important;
+      height: 48px !important;
+      border-radius: 14px !important;
+      background: var(--dalanta-green) !important;
+      color: var(--dalanta-black) !important;
+      font-weight: 900 !important;
+    }
+
+    #dalanta-switch-page .dalanta-steps strong {
+      display: block !important;
+      margin-bottom: 4px !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page .dalanta-table-wrap {
+      width: 100% !important;
+      overflow-x: auto !important;
+      margin: 26px 0 !important;
+      border: 1px solid var(--dalanta-border) !important;
+      border-radius: 16px !important;
+    }
+
+    #dalanta-switch-page table {
+      width: 100% !important;
+      min-width: 720px !important;
+      border-collapse: collapse !important;
+      background: var(--dalanta-white) !important;
+    }
+
+    #dalanta-switch-page th,
+    #dalanta-switch-page td {
+      padding: 16px !important;
+      border-bottom: 1px solid var(--dalanta-border) !important;
+      text-align: left !important;
+      vertical-align: top !important;
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+    }
+
+    #dalanta-switch-page th {
+      background: var(--dalanta-charcoal) !important;
+      color: var(--dalanta-white) !important;
+    }
+
+    #dalanta-switch-page tr:last-child td {
+      border-bottom: 0 !important;
+    }
+
+    #dalanta-switch-page details {
+      margin: 0 0 12px !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    #dalanta-switch-page summary {
+      padding: 18px 54px 18px 20px !important;
+      cursor: pointer !important;
+      font-size: 17px !important;
+      line-height: 1.4 !important;
+      font-weight: 850 !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    #dalanta-switch-page .dalanta-faq-answer {
+      padding: 0 20px 18px !important;
+    }
+
+    #dalanta-switch-page .dalanta-faq-answer p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    #dalanta-switch-page .dalanta-final {
+      border-radius: 24px !important;
+      background: var(--dalanta-charcoal) !important;
+      color: var(--dalanta-white) !important;
+      padding: 34px !important;
+    }
+
+    #dalanta-switch-page .dalanta-final h2,
+    #dalanta-switch-page .dalanta-final p {
+      color: var(--dalanta-white) !important;
+    }
+
+    #dalanta-switch-page .dalanta-final .dalanta-button {
+      border-color: var(--dalanta-green) !important;
+      background: var(--dalanta-green) !important;
+      color: var(--dalanta-black) !important;
+    }
+
+    @media (max-width: 1024px) {
+      #dalanta-switch-page .dalanta-hero-grid,
+      #dalanta-switch-page .dalanta-grid-3 {
+        grid-template-columns: 1fr !important;
+      }
+
+      #dalanta-switch-page .dalanta-panel {
+        max-width: 760px !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      #dalanta-switch-page .dalanta-section,
+      #dalanta-switch-page .dalanta-hero {
+        padding: 52px 16px !important;
+      }
+
+      #dalanta-switch-page .dalanta-hero {
+        padding-top: 60px !important;
+      }
+
+      #dalanta-switch-page .dalanta-price-grid,
+      #dalanta-switch-page .dalanta-grid-2,
+      #dalanta-switch-page .dalanta-toc ul {
+        grid-template-columns: 1fr !important;
+      }
+
+      #dalanta-switch-page .dalanta-actions {
+        flex-direction: column !important;
+      }
+
+      #dalanta-switch-page .dalanta-button,
+      #dalanta-switch-page .dalanta-button-secondary {
+        width: 100% !important;
+      }
+
+      #dalanta-switch-page .dalanta-card,
+      #dalanta-switch-page .dalanta-panel,
+      #dalanta-switch-page .dalanta-answer,
+      #dalanta-switch-page .dalanta-toc,
+      #dalanta-switch-page .dalanta-notice,
+      #dalanta-switch-page .dalanta-final {
+        padding: 20px !important;
+      }
+
+      #dalanta-switch-page .dalanta-steps li {
+        padding-left: 62px !important;
+      }
+    }
+  </style>
+
+  <section class="dalanta-hero">
+    <div class="dalanta-inner dalanta-hero-grid">
+      <div>
+        <span class="dalanta-eyebrow">Switch service provider Estonia</span>
+        <h1>Change Legal Address in Estonia: Cost, State Fee &amp; Switch Provider</h1>
+        <p class="dalanta-lead">Already have an Estonian company? Compare the cost of switching legal address and contact person provider, see what changes in the e-Business Register, and choose a fixed-term Address in Estonia by Dalanta package.</p>
+
+        <div class="dalanta-price-grid" aria-label="Address in Estonia package prices">
+          <div class="dalanta-price">
+            <strong>€124 + VAT</strong>
+            <p>1-year legal address and contact person package</p>
+          </div>
+          <div class="dalanta-price">
+            <strong>€545 + VAT</strong>
+            <p>5-year package; €109 + VAT effective annual rate</p>
+          </div>
+        </div>
+
+        <div class="dalanta-actions">
+          <a class="dalanta-button" href="#switch-cost">See switching costs</a>
+          <a class="dalanta-button-secondary" href="#switch-steps">See the steps</a>
+        </div>
+      </div>
+
+      <aside class="dalanta-panel" aria-label="Switch cost at a glance">
+        <h2>Switch cost at a glance</h2>
+        <ul>
+          <li><strong>New service:</strong> €124 + VAT for 1 year or €545 + VAT for 5 years.</li>
+          <li><strong>Business Register state fee:</strong> €25, paid separately when submitting the amendment.</li>
+          <li><strong>Old provider:</strong> cancellation, renewal, notice-period or unpaid-invoice costs remain separate.</li>
+          <li><strong>Company:</strong> this is a company-data update, not formation of a new company.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="quick-answer">
+    <div class="dalanta-inner dalanta-narrow">
+      <div class="dalanta-answer">
+        <h2>How do you switch legal address provider in Estonia?</h2>
+        <p>Activate the new legal address and contact person service first. Then update the relevant company data in the Estonian e-Business Register, review the petition, sign digitally and submit it. Pay the €25 state fee separately in the register. Cancel the old service only after the new registry entry is confirmed and after checking the old provider’s contract terms.</p>
+      </div>
+
+      <nav class="dalanta-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ul>
+          <li><a href="#switch-cost">Cost of changing legal address</a></li>
+          <li><a href="#provider-comparison">Provider price comparison</a></li>
+          <li><a href="#before-switch">Before you switch</a></li>
+          <li><a href="#what-changes">What changes and what stays</a></li>
+          <li><a href="#switch-steps">Provider-switch steps</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#provider-details">Provider details</a></li>
+          <li><a href="#sources">Sources and accuracy note</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="switch-cost">
+    <div class="dalanta-inner dalanta-narrow">
+      <span class="dalanta-eyebrow">Buyer-intent answer</span>
+      <h2>What does it cost to change legal address in Estonia?</h2>
+      <p>The total cost can have three parts: the new provider package, the €25 e-Business Register amendment state fee, and any remaining contractual cost with the old provider. These are separate charges.</p>
+
+      <div class="dalanta-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cost component</th>
+              <th>Amount</th>
+              <th>Where to confirm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Address in Estonia 1-year package</strong></td>
+              <td>€124 + VAT</td>
+              <td><a class="dalanta-inline-link" href="https://addressinestonia.com/toode/legal-address-1-year-package/">1-year product page</a></td>
+            </tr>
+            <tr>
+              <td><strong>Address in Estonia 5-year package</strong></td>
+              <td>€545 + VAT</td>
+              <td><a class="dalanta-inline-link" href="https://addressinestonia.com/toode/legal-address-5-year-package/">5-year product page</a></td>
+            </tr>
+            <tr>
+              <td><strong>Business Register amendment state fee</strong></td>
+              <td>€25, paid separately</td>
+              <td><a class="dalanta-inline-link" href="https://ariregister.rik.ee/eng" target="_blank" rel="noopener nofollow">e-Business Register</a></td>
+            </tr>
+            <tr>
+              <td><strong>Old provider contract</strong></td>
+              <td>Depends on notice, renewal and invoice terms</td>
+              <td>Your existing service agreement and invoices</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dalanta-notice">
+        <p><strong>Compare like with like.</strong> A fixed legal-address and contact-person package is not the same as a bundle containing accounting, invoicing or software. Compare the services you actually use, the contract term and the total renewal cost—not only the headline monthly price.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="provider-comparison">
+    <div class="dalanta-inner dalanta-narrow">
+      <span class="dalanta-eyebrow">Public pricing snapshot</span>
+      <h2>Compare Estonia legal address and contact person providers</h2>
+      <p>The table below uses prices published on each provider’s official website and was checked on <strong>21 August 2026</strong>. It is not a claim that every package has the same scope. Address in Estonia and Unicount offer narrower address-related services, while Enty and Xolo sell broader operating bundles.</p>
+
+      <div class="dalanta-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Public price</th>
+              <th>Annual reference</th>
+              <th>Model and scope</th>
+              <th>Verification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Address in Estonia by Dalanta</strong></td>
+              <td>€124 + VAT for 1 year<br>€545 + VAT for 5 years</td>
+              <td>€124 + VAT annually, or €109 + VAT effective annual rate on the 5-year package</td>
+              <td>Fixed-term legal address and contact person package with covered mail digitisation</td>
+              <td><a class="dalanta-inline-link" href="https://addressinestonia.com/estonia-virtual-office-pricing/">Package pricing</a></td>
+            </tr>
+            <tr>
+              <td><strong>Unicount</strong></td>
+              <td>€199/year + VAT</td>
+              <td>€199 + VAT</td>
+              <td>Recurring annual virtual-office or contact-person service. Confirm the combined scope during ordering because the public English page contains differing contact-person explanations.</td>
+              <td>Official public pricing reviewed 21 August 2026</td>
+            </tr>
+            <tr>
+              <td><strong>1Office Estonia</strong></td>
+              <td>From €24.17/month, paid annually<br>€430 for 2 years<br>€585 for 3 years</td>
+              <td>Approximately €290.04 at the published monthly equivalent</td>
+              <td>Legal address, contact person and stated mail allowance. VAT treatment is not clearly displayed on the public page.</td>
+              <td>Official public pricing reviewed 21 August 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Enty</strong></td>
+              <td>From €33/month excluding VAT</td>
+              <td>From €396 excluding VAT</td>
+              <td>Broader subscription including legal address, contact person and business software/services</td>
+              <td>Official public pricing reviewed 21 August 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Xolo Leap</strong></td>
+              <td>Starter from €59/month excluding VAT</td>
+              <td>€708 excluding VAT during the Starter period</td>
+              <td>Broader accounting and company-management bundle. The published Starter rate is limited to the first 12 months or until €4,000 revenue; other plans cost more.</td>
+              <td>Official public pricing reviewed 21 August 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dalanta-grid-3">
+        <div class="dalanta-card">
+          <h3>Lowest fixed annual service price</h3>
+          <p>Address in Estonia’s one-year package is €124 + VAT, with legal address and contact person included.</p>
+        </div>
+        <div class="dalanta-card dalanta-card-blue">
+          <h3>Lowest long-term effective rate</h3>
+          <p>The five-year package costs €545 + VAT, equal to €109 + VAT per year over the service term.</p>
+        </div>
+        <div class="dalanta-card dalanta-card-purple">
+          <h3>When a bundle may be better</h3>
+          <p>A higher-priced bundle may still provide better value if you actively use its accounting, tax, invoicing or software services.</p>
+        </div>
+      </div>
+
+      <div class="dalanta-notice dalanta-notice-warning">
+        <p><strong>Comparison rule:</strong> prices, promotions, VAT treatment and package scope can change. The comparison is a dated public-pricing snapshot, not a guarantee of another provider’s current checkout price. The €25 Business Register amendment state fee and any old-provider contract costs are separate from these service prices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="before-switch">
+    <div class="dalanta-inner dalanta-narrow">
+      <h2>Before switching service provider</h2>
+      <p>The safest sequence is to arrange the new service, complete the registry update, confirm the new entry and only then end the old service in line with the old contract.</p>
+
+      <div class="dalanta-grid-2">
+        <div class="dalanta-card">
+          <h3>Check the company and signers</h3>
+          <ul>
+            <li>Confirm the company’s current legal address and contact person entry.</li>
+            <li>Check who can sign under the company’s representation rules.</li>
+            <li>Make sure the official company email is active.</li>
+            <li>Review whether any other company details also need updating.</li>
+          </ul>
+        </div>
+        <div class="dalanta-card dalanta-card-blue">
+          <h3>Check the old contract</h3>
+          <ul>
+            <li>Notice and cancellation periods</li>
+            <li>Upcoming renewal date</li>
+            <li>Open invoices or contractual obligations</li>
+            <li>Any bundled services you still use</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dalanta-notice dalanta-notice-warning">
+        <p><strong>Avoid a service gap.</strong> Do not cancel the old legal address or contact person arrangement before the replacement details are accepted and visible in the register.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="what-changes">
+    <div class="dalanta-inner dalanta-narrow">
+      <h2>What changes—and what does not usually change</h2>
+      <div class="dalanta-grid-2">
+        <div class="dalanta-card">
+          <h3>What changes</h3>
+          <ul>
+            <li>The registered address details</li>
+            <li>The contact person details where applicable</li>
+            <li>The provider receiving and forwarding covered correspondence</li>
+            <li>The ongoing provider cost and renewal schedule</li>
+          </ul>
+        </div>
+        <div class="dalanta-card dalanta-card-purple">
+          <h3>What does not usually change from the switch alone</h3>
+          <ul>
+            <li>The company registry code</li>
+            <li>The incorporation date and company history</li>
+            <li>The company’s VAT identity</li>
+            <li>Accounting and annual-report obligations</li>
+          </ul>
+        </div>
+      </div>
+      <p class="dalanta-notice">Banks, payment providers, invoice templates, websites and other records may still need the new address after the register confirms the change. For a wider cleanup, use the <a class="dalanta-inline-link" href="https://addressinestonia.com/update-company-details-estonia/">Update Company Details Estonia guide</a>.</p>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="switch-steps">
+    <div class="dalanta-inner dalanta-narrow">
+      <span class="dalanta-eyebrow">Practical process</span>
+      <h2>How to switch legal address and contact person provider</h2>
+      <ol class="dalanta-steps">
+        <li><strong>Choose and purchase the new package.</strong>Select the 1-year or 5-year term. Service remains subject to payment and KYC.</li>
+        <li><strong>Receive the provider details.</strong>Use the exact legal address and contact person details supplied for the company’s register application.</li>
+        <li><strong>Open the company in the e-Business Register.</strong>Start the amendment for the existing company; you are not creating a new OÜ.</li>
+        <li><strong>Replace the relevant provider data.</strong>Update the registered address and, where required for the company’s setup, the contact person.</li>
+        <li><strong>Review, sign and submit.</strong>Check every field, complete the required digital signatures and pay the €25 state fee separately in the e-Business Register.</li>
+        <li><strong>Wait for the registry decision.</strong>Processing depends on the case and remains subject to registry approval.</li>
+        <li><strong>Confirm the new entry.</strong>Verify the public company data before cancelling the old service.</li>
+        <li><strong>Update connected records.</strong>Where relevant, update banking, payment-provider, accounting, invoice, website and internal company records.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="packages">
+    <div class="dalanta-inner dalanta-narrow">
+      <h2>Choose your legal address and contact person package</h2>
+      <div class="dalanta-grid-2">
+        <div class="dalanta-card dalanta-card-blue">
+          <span class="dalanta-eyebrow">Annual flexibility</span>
+          <h3>1-year package — €124 + VAT</h3>
+          <ul>
+            <li>Legal address at Tartu mnt 67/1-13b, 10115 Tallinn, Estonia</li>
+            <li>Contact person service included where needed for the company setup</li>
+            <li>Covered official and business-letter handling and digital forwarding</li>
+            <li>One-year service term</li>
+          </ul>
+          <div class="dalanta-actions">
+            <a class="dalanta-button" href="https://addressinestonia.com/toode/legal-address-1-year-package/">View 1-year package</a>
+          </div>
+        </div>
+        <div class="dalanta-card">
+          <span class="dalanta-eyebrow">Long-term value</span>
+          <h3>5-year package — €545 + VAT</h3>
+          <ul>
+            <li>Same core legal address and contact person service</li>
+            <li>Effective service rate of €109 + VAT per year</li>
+            <li>Fewer renewals during the five-year term</li>
+            <li>Five-year service term</li>
+          </ul>
+          <div class="dalanta-actions">
+            <a class="dalanta-button" href="https://addressinestonia.com/toode/legal-address-5-year-package/">View 5-year package</a>
+          </div>
+        </div>
+      </div>
+      <div class="dalanta-notice">
+        <p>Check the linked product page before purchase for the current price, VAT treatment, inclusions and terms. Parcels and courier deliveries are not included unless separately agreed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="provider-details">
+    <div class="dalanta-inner dalanta-narrow">
+      <h2>Provider and address details</h2>
+      <div class="dalanta-grid-3">
+        <div class="dalanta-card">
+          <h3>Legal provider</h3>
+          <p><strong>Dalanta OÜ</strong><br>Registry code 14330221<br>Brand: Address in Estonia by Dalanta</p>
+        </div>
+        <div class="dalanta-card dalanta-card-blue">
+          <h3>Service legal address</h3>
+          <p>Tartu mnt 67/1-13b<br>10115 Tallinn<br>Estonia</p>
+        </div>
+        <div class="dalanta-card dalanta-card-purple">
+          <h3>Office address</h3>
+          <p>Pärnu mnt 105<br>11312 Tallinn<br>Estonia</p>
+        </div>
+      </div>
+      <p class="dalanta-notice">Review the <a class="dalanta-inline-link" href="https://addressinestonia.com/virtual-office-in-estonia/">virtual office and legal address service</a>, compare all <a class="dalanta-inline-link" href="https://addressinestonia.com/estonia-virtual-office-pricing/">virtual office package prices</a>, or read <a class="dalanta-inline-link" href="https://addressinestonia.com/do-you-need-a-contact-person-in-estonia/">when an Estonian contact person is required</a>.</p>
+    </div>
+  </section>
+
+  <section class="dalanta-section dalanta-section-light" id="sources">
+    <div class="dalanta-inner dalanta-narrow">
+      <h2>Sources and accuracy note</h2>
+      <ul>
+        <li><a class="dalanta-inline-link" href="https://ariregister.rik.ee/eng" target="_blank" rel="noopener nofollow">Estonian e-Business Register</a> — company-data amendments and payment of the €25 state fee.</li>
+        <li><a class="dalanta-inline-link" href="https://www.riigiteataja.ee/akt/123122022024?leiaKehtiv" target="_blank" rel="noopener nofollow">Riigi Teataja</a> — current Estonian legal text.</li>
+        <li><a class="dalanta-inline-link" href="https://marketplace.e-resident.gov.ee/service-providers/dalanta/" target="_blank" rel="noopener nofollow">e-Residency Marketplace profile</a> — Address in Estonia by Dalanta provider listing.</li>
+        <li>Competitor prices were checked against their public pricing pages on 21 August 2026. No outbound competitor links are included on this page.</li>
+      </ul>
+      <div class="dalanta-notice dalanta-notice-warning">
+        <p><strong>Accuracy rule:</strong> the €25 state fee shown here is separate from the service price. Fees, procedures and processing times can change, so recheck the e-Business Register if its published fee changes. This page is practical guidance, not legal advice. Service is subject to payment, KYC and applicable registry requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dalanta-section" id="faq">
+    <div class="dalanta-inner dalanta-narrow">
+      <h2>Changing legal address in Estonia: FAQ</h2>
+
+      <details>
+        <summary>How much does it cost to change legal address in Estonia?</summary>
+        <div class="dalanta-faq-answer"><p>The new Address in Estonia service costs €124 + VAT for one year or €545 + VAT for five years. The Business Register amendment has a separate €25 state fee. Old-provider contract costs are also separate.</p></div>
+      </details>
+
+      <details>
+        <summary>Is there a state fee for changing provider details?</summary>
+        <div class="dalanta-faq-answer"><p>Yes. The state fee for the Business Register amendment is €25 and is paid separately in the e-Business Register. It is not included in the Address in Estonia package price.</p></div>
+      </details>
+
+      <details>
+        <summary>Can I switch provider without creating a new company?</summary>
+        <div class="dalanta-faq-answer"><p>Usually yes. The switch is normally an amendment to the existing company data, not formation of a new company.</p></div>
+      </details>
+
+      <details>
+        <summary>Do I need the old provider’s permission?</summary>
+        <div class="dalanta-faq-answer"><p>The registry amendment and the old service contract are separate. Review the old contract’s notice, renewal, invoice and cancellation terms before ending it.</p></div>
+      </details>
+
+      <details>
+        <summary>When should I cancel the old provider?</summary>
+        <div class="dalanta-faq-answer"><p>Usually after the new provider details have been accepted and confirmed in the register. This avoids a gap in legal address or contact person coverage.</p></div>
+      </details>
+
+      <details>
+        <summary>How long does a provider switch take?</summary>
+        <div class="dalanta-faq-answer"><p>The timeline depends on the application, required signatures and registry review. Use the status shown in the e-Business Register and avoid promising a fixed approval time.</p></div>
+      </details>
+
+      <details>
+        <summary>Does switching change the company registry code or VAT number?</summary>
+        <div class="dalanta-faq-answer"><p>The provider change alone does not usually change the company registry code or VAT identity. Connected records may still need the updated address after registry confirmation.</p></div>
+      </details>
+
+      <details>
+        <summary>Can accounting stay with another provider?</summary>
+        <div class="dalanta-faq-answer"><p>Yes. Legal address and contact person service can be separate from accounting, provided the company’s overall setup remains compliant and operationally suitable.</p></div>
+      </details>
+
+      <details>
+        <summary>Can a company with several shareholders use the same package?</summary>
+        <div class="dalanta-faq-answer"><p>Yes. The package price does not increase only because the OÜ has several shareholders. Required signers depend on the company’s representation rules and the amendment being submitted.</p></div>
+      </details>
+
+      <details>
+        <summary>Are the provider prices directly comparable?</summary>
+        <div class="dalanta-faq-answer"><p>Not always. Address in Estonia focuses on legal address and contact person service, while providers such as Enty and Xolo include broader accounting, tax, invoicing or software services. Compare the service scope, VAT treatment, contract term and renewal conditions as well as the headline price.</p></div>
+      </details>
+
+      <div class="dalanta-final">
+        <h2>Ready to switch provider?</h2>
+        <p>Choose a one- or five-year package, receive the new provider details, and update the existing company in the e-Business Register. If the case is unusual, ask before submitting.</p>
+        <div class="dalanta-actions">
+          <a class="dalanta-button" href="https://addressinestonia.com/toode/legal-address-1-year-package/">Choose 1-year package</a>
+          <a class="dalanta-button-secondary" href="https://addressinestonia.com/toode/legal-address-5-year-package/">Choose 5-year package</a>
+          <a class="dalanta-button-secondary" href="https://addressinestonia.com/contact/">Ask a question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://addressinestonia.com/switch-service-provider-estonia/#webpage",
+        "url": "https://addressinestonia.com/switch-service-provider-estonia/",
+        "name": "Change Legal Address in Estonia: Cost, State Fee & Switch Provider",
+        "dateModified": "2026-08-21",
+        "mainEntity": [
+          { "@id": "https://addressinestonia.com/switch-service-provider-estonia/#service" },
+          { "@id": "https://addressinestonia.com/switch-service-provider-estonia/#faq-schema" }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://addressinestonia.com/switch-service-provider-estonia/#service",
+        "name": "Change legal address and switch service provider in Estonia",
+        "url": "https://addressinestonia.com/switch-service-provider-estonia/",
+        "description": "Guidance and fixed-term legal address and contact person packages for an existing Estonian company changing service provider.",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://addressinestonia.com/#organization",
+          "name": "Address in Estonia by Dalanta",
+          "legalName": "Dalanta OÜ",
+          "url": "https://addressinestonia.com/",
+          "identifier": "14330221",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Pärnu mnt 105",
+            "postalCode": "11312",
+            "addressLocality": "Tallinn",
+            "addressCountry": "EE"
+          }
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Estonia"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://addressinestonia.com/switch-service-provider-estonia/#faq-schema",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does it cost to change legal address in Estonia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The new Address in Estonia service costs EUR 124 plus VAT for one year or EUR 545 plus VAT for five years. The Business Register amendment has a separate EUR 25 state fee. Old-provider contract costs are also separate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a state fee for changing provider details?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The state fee for the Business Register amendment is EUR 25 and is paid separately in the e-Business Register. It is not included in the Address in Estonia package price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch provider without creating a new company?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually yes. The switch is normally an amendment to the existing company data, not formation of a new company."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the old provider's permission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The registry amendment and the old service contract are separate. Review the old contract's notice, renewal, invoice and cancellation terms before ending it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I cancel the old provider?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually after the new provider details have been accepted and confirmed in the register. This avoids a gap in legal address or contact person coverage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a provider switch take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The timeline depends on the application, required signatures and registry review. Use the status shown in the e-Business Register and avoid promising a fixed approval time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does switching change the company registry code or VAT number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The provider change alone does not usually change the company registry code or VAT identity. Connected records may still need the updated address after registry confirmation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can accounting stay with another provider?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Legal address and contact person service can be separate from accounting, provided the company's overall setup remains compliant and operationally suitable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a company with several shareholders use the same package?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The package price does not increase only because the OÜ has several shareholders. Required signers depend on the company's representation rules and the amendment being submitted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the provider prices directly comparable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not always. Address in Estonia focuses on legal address and contact person service, while providers such as Enty and Xolo include broader accounting, tax, invoicing or software services. Compare the service scope, VAT treatment, contract term and renewal conditions as well as the headline price."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</div>

@@ -54,17 +54,6 @@ final class TaskMinusOneChecklist implements TaskMinusOneChecklistInterface
                 ],
             ],
             [
-                'title' => 'PayPal payment checks',
-                'items' => [
-                    'captured or completed payments are visible',
-                    'payment timestamps are present',
-                    'payment values are present',
-                    'currency is present',
-                    'payment status is clear',
-                    'the payment can be matched to a WooCommerce order when possible',
-                ],
-            ],
-            [
                 'title' => 'Attribution and journey checks',
                 'items' => [
                     'source / medium attribution is visible and stable enough for reporting',
@@ -79,16 +68,17 @@ final class TaskMinusOneChecklist implements TaskMinusOneChecklistInterface
             [
                 'title' => 'Thresholds and fallback',
                 'items' => [
-                    '95-100% GA4 purchase match against WooCommerce / PayPal paid orders = pass',
-                    '90-95% = acceptable with warning',
-                    'below 90% = fail for revenue scoring',
+                    '60-100% GA4 purchase coverage against WooCommerce paid orders = pass',
+                    '50-<60% = acceptable with warning',
+                    'below 50% = fail',
+                    'WooCommerce paid orders and revenue are the source of truth; GA4 coverage supports attribution and funnel analysis.',
                     'fallback only if pricing_page_view, package_select_click, checkout_started, and contact actions are reliable',
                 ],
             ],
             [
                 'title' => 'Reconciliation rules',
                 'items' => [
-                    'use GA4 purchase events, WooCommerce paid orders, and PayPal paid payments as the reference set',
+                    'use GA4 purchase events and WooCommerce paid orders as the reference set',
                     'check a rolling 7-day reconciliation window',
                     'avoid partial-day comparisons unless clearly labelled',
                     'document time zone and freshness gaps',
@@ -99,7 +89,7 @@ final class TaskMinusOneChecklist implements TaskMinusOneChecklistInterface
 
     public function passThreshold(): string
     {
-        return '95-100% GA4 purchase match against WooCommerce / PayPal paid orders = pass; 90-95% = acceptable with warning; below 90% = fail for revenue scoring.';
+        return '60-100% GA4 purchase coverage against WooCommerce paid orders = pass; 50-<60% = acceptable with warning; below 50% = fail. WooCommerce remains the revenue source of truth.';
     }
 
     public function fallbackRule(): string

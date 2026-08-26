@@ -28,14 +28,14 @@ final class ScheduledLocalReport
             'reconciliation' => $reconciliation,
             'priority_focus' => [
                 'tracking proof readiness',
-                'purchase match quality',
+                'GA4 purchase coverage quality',
                 'checkout movement',
                 'buyer-intent landing pages',
             ],
             'reporting_rules' => [
                 'keep partial-day windows labeled',
                 'prefer WooCommerce paid orders as commerce truth',
-                'treat PayPal as supporting payment evidence',
+                'treat payment-method metadata as WooCommerce supporting context',
                 'treat Search Console as discovery context, not conversion truth',
             ],
             'next_step' => 'Review this scheduled report as the default weekly local summary before any Phase 0 work is approved.',

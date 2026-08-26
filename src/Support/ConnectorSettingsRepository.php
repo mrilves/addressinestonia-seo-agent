@@ -110,6 +110,25 @@ final class ConnectorSettingsRepository
         return $current;
     }
 
+    /**
+     * Remove the retired standalone PayPal connection and its stored values.
+     * WooCommerce order metadata remains the payment evidence source.
+     */
+    public function remove_legacy_paypal_connection(): void
+    {
+        $saved = Options::get_option('aisea_connector_settings', []);
+        if (is_array($saved) && array_key_exists('woocommerce_paypal_payments', $saved)) {
+            unset($saved['woocommerce_paypal_payments']);
+            Options::update_option('aisea_connector_settings', $saved, false);
+        }
+
+        $snapshots = Options::get_option('aisea_connector_snapshots', []);
+        if (is_array($snapshots) && array_key_exists('paypal', $snapshots)) {
+            unset($snapshots['paypal']);
+            Options::update_option('aisea_connector_snapshots', $snapshots, false);
+        }
+    }
+
     private function merge_defaults(string $key, array $definition, array $saved): array
     {
         $defaults = [];
@@ -123,6 +142,20 @@ final class ConnectorSettingsRepository
         $merged['bucket'] = $definition['bucket'];
         $merged['phase'] = $definition['phase'];
         $merged['mode'] = $definition['mode'];
+
+        // Older versions could retain WordPress-escaped CSS selectors in the
+        // GA4 settings. Normalize them at read time so the front-end tracker
+        // receives valid selectors immediately, without exposing or rewriting
+        // any sensitive connector values.
+        if ('ga4' === $key) {
+            foreach (['package_selector', 'contact_selector', 'contact_form_selector'] as $selector_key) {
+                if (isset($merged[$selector_key])) {
+                    $selector = stripslashes((string) $merged[$selector_key]);
+                    $selector = preg_replace('/\\\\+(?=["\'])/', '', $selector);
+                    $merged[$selector_key] = is_string($selector) ? trim($selector) : '';
+                }
+            }
+        }
 
         return $merged;
     }
@@ -153,7 +186,9 @@ final class ConnectorSettingsRepository
                     $sanitized[$field_key] = esc_url_raw((string) $raw);
                     break;
                 case 'int':
-                    $sanitized[$field_key] = max(0, absint($raw));
+                    $minimum = isset($field['min']) ? (int) $field['min'] : 0;
+                    $maximum = isset($field['max']) ? (int) $field['max'] : PHP_INT_MAX;
+                    $sanitized[$field_key] = max($minimum, min($maximum, absint($raw)));
                     break;
                 default:
                     $sanitized[$field_key] = sanitize_text_field((string) $raw);
