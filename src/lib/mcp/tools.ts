@@ -60,7 +60,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: "list_sites",
     description:
-      "List every site connected to this OpenGSC instance (all Google accounts), with tags and last-sync info. Call this first to discover what data is available and to get exact site identifiers for the other tools.",
+      "List connected sites, tags, URLs, GSC properties and site IDs when the target is unknown or ambiguous.",
     inputSchema: { type: "object", properties: {} },
     handler: async (userId) => {
       const sites = await prisma.site.findMany({

@@ -298,7 +298,7 @@ export async function aiSummary(userId: string, digestMarkdown: string, lang: No
       `You are a senior SEO analyst reviewing a multi-site portfolio digest. Write in ${langName}.\n\n` +
       `Rules:\n` +
       `- Be SPECIFIC: name the exact site domains and queries from the data, never generalize into "some projects".\n` +
-      `- Structure: (1) one line on overall portfolio direction with the % change; (2) which specific sites drove gains and which drove losses — name them; (3) 3-5 concrete prioritized actions tied to the data (which site to investigate first, which striking-distance queries to push, which pages to optimize for CTR).\n` +
+      `- Structure: (1) one line on overall portfolio direction with a percentage change only for comparable periods with a valid baseline; (2) which specific sites drove gains and which drove losses — name them; (3) up to five concrete prioritized actions tied to the data (which site to investigate first, which striking-distance queries to push, which pages to optimize for CTR).\n` +
       `- Prefer bullet points for the actions. No fluff, no repeating the whole table, no invented facts.\n\n` +
       `DIGEST DATA:\n${digestMarkdown.slice(0, 14_000)}`,
       provider, apiKey, 1000, model, s.aiBaseUrl_custom || undefined,

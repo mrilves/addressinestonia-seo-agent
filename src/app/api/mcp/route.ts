@@ -20,8 +20,8 @@ const SERVER_INFO = { name: "opengsc", version: "1.0.0" };
 
 const INSTRUCTIONS =
   "OpenGSC — self-hosted Google Search Console dashboard with rank tracking, AI-answer-engine (AEO) visibility, backlinks, a competitor Link Monitor, and a built-in site-audit crawler. " +
-  "Call get_capabilities first to see which modules have data, then list_sites for site identifiers. " +
-  "Most tools read the instance's local store (already synced) — fast and free. The two LIVE tools (query_gsc_live, inspect_url) call Google APIs via the user's own OAuth: free but quota-limited; prefer local tools when they cover the question.";
+  "Use get_capabilities when coverage or freshness is unknown. Use list_sites if the target is unclear. " +
+  "Prefer synced data. query_gsc_live and inspect_url consume Google quota through the user’s OAuth connection. inspect_url also updates the local inspection cache.";
 
 async function authUserId(req: Request): Promise<string | null> {
   const header = req.headers.get("authorization") ?? "";

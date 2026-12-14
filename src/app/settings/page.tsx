@@ -581,7 +581,7 @@ http_headers = { "Authorization" = "Bearer ${shownToken}" }`,
     "get_capabilities", "list_sites", "get_search_performance", "compare_periods",
     "get_striking_distance", "get_cannibalization", "get_rank_tracker", "get_aeo_visibility",
     "get_backlinks", "get_link_mentions", "get_site_health", "get_indexing_status",
-    "get_site_audit", "query_gsc_live", "inspect_url",
+    "get_site_audit", "execute_sql_query", "query_gsc_live", "inspect_url",
   ];
 
   const codeBox: React.CSSProperties = { display: "flex", alignItems: "stretch", background: "rgba(255,255,255,0.04)", border: "1px solid var(--color-border)", borderRadius: "8px", overflow: "hidden" };
