@@ -7,7 +7,7 @@ description: "Quick technical & indexing triage of a site via the OpenGSC MCP: h
 
 ## Goal
 
-A fast "is anything on fire?" pass over one site: security/health status, index coverage, and traffic sanity — ending in a short fix-first list. Ideal as the opening move before any deeper SEO work.
+Review security, indexing, mobile vitals and traffic for the requested site. Use the relevant checks for a narrower question.
 
 ## Required inputs
 
@@ -20,13 +20,9 @@ A fast "is anything on fire?" pass over one site: security/health status, index 
 - `get_search_performance`: 28-day totals — a traffic collapse shows here first.
 - `get_rank_tracker`: tracked keywords trending down are an early warning.
 
-## Workflow
+## Review criteria
 
-1. `get_site_health`. Escalate immediately: expiring/invalid SSL, any Safe Browsing threat, VirusTotal malicious flags. These outrank every SEO consideration.
-2. `get_indexing_status`. Compare "not indexed"-type counts against the total; list concrete recently-inspected URLs that are excluded.
-3. `get_search_performance` (28 days) — note totals and whether CTR/position look anomalous.
-4. `get_rank_tracker` if available — flag keywords with position drops.
-5. Rank findings: security > deindexing > vitals > ranking drift.
+Escalate invalid or expiring SSL, Safe Browsing threats and malicious VirusTotal flags immediately. Prioritize security, then deindexing, vitals and ranking drift. A full review includes indexed versus total counts, inspected exclusions with URLs, 28-day traffic, CTR and average position, and tracked declines when available.
 
 ## Output format
 

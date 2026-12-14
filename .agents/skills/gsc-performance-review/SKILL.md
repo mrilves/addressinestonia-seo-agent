@@ -11,25 +11,20 @@ Turn a site's synced GSC data into a short, prioritized list of actions: which q
 
 ## Required inputs
 
-- The site (domain). If unknown, call `list_sites` first and ask the user which site to review.
+- Use the requested site. If unclear, use `list_sites` and ask only when the target remains ambiguous.
 - Optional: lookback window in days (default 90 for opportunity analysis, 28 for the traffic overview).
 
 ## OpenGSC MCP tools
 
 - `list_sites`: discover connected sites and their exact identifiers.
-- `get_search_performance`: totals + top queries/pages. Run once with `dimension=query` and once with `dimension=page`.
+- `get_search_performance` provides totals and the query and page views.
 - `get_striking_distance`: queries at positions 4–20 with real impressions — the fastest wins. The default band is right for most reviews; tighten to 4–10 for "almost there" pages only.
 - `get_cannibalization`: queries where 2+ of the site's own URLs compete; high-impression conflicts with close positions are consolidation candidates.
 - `get_rank_tracker`: tracked-keyword positions with direction (latest vs previous) — cross-reference against GSC average position when both exist.
 
-## Workflow
+## Review criteria
 
-1. Resolve the site with `list_sites` if needed.
-2. Pull the overview: `get_search_performance` with `dimension=query` (28 days), then `dimension=page`.
-3. Pull `get_striking_distance` (90 days). Rank opportunities by impressions × closeness to page 1.
-4. Pull `get_cannibalization` (90 days). Flag conflicts where the "loser" URL takes a meaningful share of impressions.
-5. If tracked keywords exist, pull `get_rank_tracker` and note keywords moving down.
-6. Synthesize a plan. Every recommendation must name a concrete query AND page from the data.
+For a full review, cover 28-day query and page performance, 90-day striking-distance opportunities and meaningful cannibalization, unless another period is requested. Prioritize impressions and proximity to page one. Include tracked declines where available. For a narrower question, use the relevant views only. Tie each recommendation to a measured query and page.
 
 ## Output format
 

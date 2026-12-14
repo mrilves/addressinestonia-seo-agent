@@ -169,7 +169,7 @@ claude mcp add --transport http opengsc https://your-domain.com/api/mcp \
   --header "Authorization: Bearer <token>"
 ```
 
-All tools read from your instance's local store — agent traffic never spends your SERP/AI credits or Google quota. The repo also ships ready-made **agent skills** in [`.agents/skills/`](.agents/skills/) (performance review, link prospecting, AEO review, site triage) — copy them into your agent's skills folder for guided SEO workflows. Details: [`docs/MCP-SETUP.md`](docs/MCP-SETUP.md).
+Most tools use synced local data. `query_gsc_live` and `inspect_url` use Google quota. `inspect_url` also updates the local inspection cache. The repo also ships ready-made **agent skills** in [`.agents/skills/`](.agents/skills/) (performance review, link prospecting, AEO review, site triage) — copy them into your agent's skills folder for guided SEO workflows. Details: [`docs/MCP-SETUP.md`](docs/MCP-SETUP.md).
 
 ### Indexing Status Tools
 

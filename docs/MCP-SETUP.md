@@ -2,8 +2,7 @@
 
 OpenGSC exposes an MCP (Model Context Protocol) server at `/api/mcp`, so AI agents can query
 your SEO data directly: Claude Code, Claude Desktop, Cursor, Codex CLI, or any MCP-capable
-client. All tools are **read-only** and served from your instance's local database — agent
-traffic never spends your SERP/AI API credits or your Google quota.
+client. Most tools use synced local data. `query_gsc_live` and `inspect_url` use Google quota. `inspect_url` also updates the local inspection cache.
 
 ## 1. Generate a token
 
@@ -52,7 +51,7 @@ should I do first?”*
 
 | Tool | Returns |
 |---|---|
-| `get_capabilities` | Instance overview: tools, data freshness, which modules have data — call first |
+| `get_capabilities` | Tools, data freshness and module coverage when those details are unknown |
 | `list_sites` | Every connected site across all Google accounts |
 | `get_search_performance` | GSC totals + top queries/pages for a date window; `page` param scopes to one page |
 | `compare_periods` | Period-over-period deltas: winners, losers, new & lost queries/pages |

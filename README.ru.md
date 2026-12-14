@@ -160,7 +160,7 @@ claude mcp add --transport http opengsc https://your-domain.com/api/mcp \
   --header "Authorization: Bearer <token>"
 ```
 
-Все инструменты читают локальную базу данных VPS, поэтому запросы ИИ-агентов бесплатны и не расходуют квоты Google/SERP. Подробная инструкция: [`docs/MCP-SETUP.md`](docs/MCP-SETUP.md).
+Большинство инструментов используют локальные данные. `query_gsc_live` и `inspect_url` расходуют квоту Google. `inspect_url` также обновляет локальный кэш проверок. Подробная инструкция: [`docs/MCP-SETUP.md`](docs/MCP-SETUP.md).
 
 ---
 
